@@ -1,0 +1,14 @@
+# macOS dhe editorët
+.DS_Store
+.vscode/
+.idea/
+
+# Konfigurim lokal dhe kredenciale
+.env
+.env.*
+!.env.example
+/config/database.php
+
+# Skedarë të përkohshëm
+*.log
+/uploads/
