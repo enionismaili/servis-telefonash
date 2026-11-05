@@ -21,7 +21,7 @@ Përdoren teknologjitë e syllabusit. Nuk janë përfshirë framework-e ose bibl
 - Menaxhimi i shërbimeve dhe kërkesave nga administratori.
 - Statuset: Në pritje, Në riparim, Përfunduar.
 
-Këto funksione janë planifikuar; ende nuk janë implementuar.
+Ballina dhe faqja publike e shërbimeve janë implementuar. Funksionet me përdorues dhe databazë janë ende të planifikuara.
 
 ## Struktura
 
@@ -34,8 +34,23 @@ Këto funksione janë planifikuar; ende nuk janë implementuar.
 - `admin/` – faqet e administratorit.
 - `database/` – struktura SQL e databazës.
 
+## Ekzekutimi lokal
+
+Për faqet aktuale nevojitet vetëm PHP. Hapni terminalin në folderin e projektit dhe ekzekutoni:
+
+```sh
+php -S 127.0.0.1:8085
+```
+
+Pastaj hapni `http://127.0.0.1:8085` në shfletues. Serveri ndalet me `Ctrl+C`.
+Ky server përdoret vetëm për zhvillim lokal.
+
 ## Gjendja aktuale
 
-Ky commit përmban vetëm strukturën fillestare. Aplikacioni dhe databaza ende nuk janë krijuar.
-Udhëzimet e ekzekutimit do të shtohen kur të implementohen faqet e para.
+- `index.php` – ballina me shërbimet kryesore dhe hapat e riparimit.
+- `sherbimet.php` – lista e shërbimeve me çmime orientuese, të shkruara në HTML.
+- `includes/header.php` dhe `includes/footer.php` – menuja dhe fundi i përbashkët i faqeve.
+- `assets/css/style.css` – stilet dhe përshtatja për ekranet e vogla.
+
+Databaza, hyrja e përdoruesve dhe kërkesat për riparim ende nuk janë implementuar.
 Mos ngarkoni fjalëkalime ose të dhëna reale të klientëve në GitHub.
