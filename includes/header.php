@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?php echo $pageTitle; ?> | Servis telefonash</title>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="site-name" href="index.php">Servis telefonash</a>
+            <nav aria-label="Menuja kryesore">
+                <a href="index.php"<?php if ($currentPage === 'home') echo ' aria-current="page"'; ?>>Ballina</a>
+                <a href="sherbimet.php"<?php if ($currentPage === 'services') echo ' aria-current="page"'; ?>>Shërbimet</a>
+            </nav>
+        </div>
+    </header>
