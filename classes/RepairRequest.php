@@ -35,4 +35,31 @@ class RepairRequest
 
         return $query->fetchAll();
     }
+
+    public function findAll(): array
+    {
+        $query = $this->db->query(
+            'SELECT r.id, r.brand, r.model, r.description, r.status, r.created_at, u.name AS client_name
+             FROM repair_requests r
+             JOIN users u ON u.id = r.user_id
+             ORDER BY r.id DESC'
+        );
+
+        return $query->fetchAll();
+    }
+
+    public function updateStatus(int $requestId, string $status): bool
+    {
+        $query = $this->db->prepare('UPDATE repair_requests SET status = ? WHERE id = ?');
+        $query->execute([$status, $requestId]);
+
+        if ($query->rowCount() > 0) {
+            return true;
+        }
+
+        $query = $this->db->prepare('SELECT 1 FROM repair_requests WHERE id = ?');
+        $query->execute([$requestId]);
+
+        return $query->fetchColumn() !== false;
+    }
 }
