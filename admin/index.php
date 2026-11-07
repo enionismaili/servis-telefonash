@@ -9,12 +9,14 @@ $requests = [];
 try {
     $repairRequests = new RepairRequest(adminDatabase());
 
+    // Kur shtypet Ruaj statusin, formulari vjen me POST.
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $requestId = filter_var(formValue('request_id'), FILTER_VALIDATE_INT, [
             'options' => ['min_range' => 1],
         ]);
         $status = formValue('status');
 
+        // Shenja e formularit duhet te perputhet me ate qe kemi ne sesion.
         if (!validFormToken()) {
             http_response_code(403);
             exit('Formulari ka skaduar. Rifresko faqen dhe provo përsëri.');
@@ -39,6 +41,7 @@ try {
     $error = 'Paneli nuk është i disponueshëm për momentin.';
 }
 
+// Mesazhi i ruajtjes shfaqet vetem nje here.
 $statusSaved = $_SESSION['status_saved'] ?? false;
 unset($_SESSION['status_saved']);
 
