@@ -21,7 +21,7 @@ Përdoren teknologjitë e syllabusit. Nuk janë përfshirë framework-e ose bibl
 - Menaxhimi i shërbimeve dhe kërkesave nga administratori.
 - Statuset: Në pritje, Në riparim, Përfunduar.
 
-Klientët mund të dërgojnë kërkesa dhe të shohin statusin te profili. Administratori i sheh të gjitha kërkesat dhe mund t’ua ndryshojë statusin.
+Klientët mund të dërgojnë kërkesa dhe të shohin statusin te profili. Administratori menaxhon statusin e kërkesave dhe mund të shtojë, ndryshojë ose fshijë shërbime.
 
 ## Struktura
 
@@ -48,9 +48,12 @@ Në MySQL, krijoni një përdorues për aplikacionin me fjalëkalimin tuaj:
 CREATE USER 'servis_app'@'localhost' IDENTIFIED BY 'vendos-fjalekalimin-tend';
 GRANT SELECT, INSERT ON servis_telefonash.users TO 'servis_app'@'localhost';
 GRANT SELECT, INSERT, UPDATE (status) ON servis_telefonash.repair_requests TO 'servis_app'@'localhost';
+GRANT SELECT, INSERT, UPDATE, DELETE ON servis_telefonash.services TO 'servis_app'@'localhost';
 ```
 
 Për një databazë të krijuar para shtimit të panelit, importoni sërish `schema.sql` dhe ekzekutoni `mysql -u root -p < database/shto-rolin.sql` një herë për të shtuar kolonën `role`. Ekzekutoni edhe komandat `GRANT` më sipër. Llogaritë dhe kërkesat ekzistuese ruhen.
+
+Nëse paneli tashmë punon dhe po shtoni menaxhimin e shërbimeve, importoni sërish `schema.sql` dhe ekzekutoni vetëm komandën `GRANT` për `services`.
 
 Kopjoni `config/database.example.php` si `config/database.php` dhe vendosni fjalëkalimin e përdoruesit MySQL. Ky skedar përjashtohet nga Git.
 
@@ -83,5 +86,6 @@ Hyni përsëri me atë llogari dhe zgjidhni **Administrimi** në menu. Regjistri
 - `regjistrimi.php`, `hyrja.php`, `profili.php` dhe `dalja.php` – krijimi i llogarisë, hyrja, profili dhe dalja.
 - `kerkesa.php` – formulari për kërkesë riparimi. Statusi fillestar është “Në pritje”.
 - `admin/index.php` – lista e kërkesave dhe përditësimi i statusit.
+- `admin/sherbimet.php` – shtimi, ndryshimi dhe fshirja e shërbimeve në MySQL. Faqja publike e shërbimeve përdor ende listën e saj në HTML.
 
 Mos ngarkoni fjalëkalime ose të dhëna reale të klientëve në GitHub.
