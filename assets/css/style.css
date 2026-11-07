@@ -225,7 +225,8 @@ td:last-child {
     margin-bottom: 20px;
 }
 
-.account-form input:not([type="hidden"]) {
+.account-form input:not([type="hidden"]),
+.account-form textarea {
     width: 100%;
     padding: 9px 12px;
     margin-bottom: 8px;
@@ -241,7 +242,8 @@ button.button {
 }
 
 button:focus-visible,
-input:focus-visible {
+input:focus-visible,
+textarea:focus-visible {
     outline: 3px solid #175c9e;
     outline-offset: 3px;
 }
@@ -252,4 +254,25 @@ input:focus-visible {
 
 .form-success {
     color: #226037;
+}
+
+.account-form textarea {
+    resize: vertical;
+}
+
+.repair-section {
+    max-width: 460px;
+    margin: 36px auto;
+}
+
+.repair-item {
+    border: 1px solid #ddd;
+    padding: 16px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.repair-description {
+    margin-bottom: 0;
+    white-space: pre-wrap;
 }
