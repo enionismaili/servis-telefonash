@@ -21,7 +21,7 @@ Përdoren teknologjitë e syllabusit. Nuk janë përfshirë framework-e ose bibl
 - Menaxhimi i shërbimeve dhe kërkesave nga administratori.
 - Statuset: Në pritje, Në riparim, Përfunduar.
 
-Ballina dhe faqja publike e shërbimeve janë implementuar. Funksionet me përdorues dhe databazë janë ende të planifikuara.
+Ballina, shërbimet dhe llogaritë e klientëve janë implementuar.
 
 ## Struktura
 
@@ -36,7 +36,22 @@ Ballina dhe faqja publike e shërbimeve janë implementuar. Funksionet me përdo
 
 ## Ekzekutimi lokal
 
-Për faqet aktuale nevojitet vetëm PHP. Hapni terminalin në folderin e projektit dhe ekzekutoni:
+Nevojiten PHP 8 me `pdo_mysql` dhe `mbstring`, si dhe një server lokal MySQL. Hapni terminalin në folderin e projektit dhe importoni skemën:
+
+```sh
+mysql -u root -p < database/schema.sql
+```
+
+Në MySQL, krijoni një përdorues për aplikacionin me fjalëkalimin tuaj:
+
+```sql
+CREATE USER 'servis_app'@'localhost' IDENTIFIED BY 'vendos-fjalekalimin-tend';
+GRANT SELECT, INSERT ON servis_telefonash.users TO 'servis_app'@'localhost';
+```
+
+Kopjoni `config/database.example.php` si `config/database.php` dhe vendosni fjalëkalimin e përdoruesit MySQL. Ky skedar përjashtohet nga Git.
+
+Nisni serverin PHP:
 
 ```sh
 php -S 127.0.0.1:8085
@@ -51,6 +66,8 @@ Ky server përdoret vetëm për zhvillim lokal.
 - `sherbimet.php` – lista e shërbimeve me çmime orientuese, të shkruara në HTML.
 - `includes/header.php` dhe `includes/footer.php` – menuja dhe fundi i përbashkët i faqeve.
 - `assets/css/style.css` – stilet dhe përshtatja për ekranet e vogla.
+- `database/schema.sql` – tabela e llogarive të klientëve.
+- `regjistrimi.php`, `hyrja.php`, `profili.php` dhe `dalja.php` – krijimi i llogarisë, hyrja, profili dhe dalja.
 
-Databaza, hyrja e përdoruesve dhe kërkesat për riparim ende nuk janë implementuar.
+Kërkesat për riparim dhe paneli i administratorit janë hapat e ardhshëm.
 Mos ngarkoni fjalëkalime ose të dhëna reale të klientëve në GitHub.
