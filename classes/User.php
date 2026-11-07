@@ -31,10 +31,18 @@ class User
     public function findByEmail(string $email): array|false
     {
         $query = $this->db->prepare(
-            'SELECT id, name, password_hash FROM users WHERE email = ?'
+            'SELECT id, name, password_hash, role FROM users WHERE email = ?'
         );
         $query->execute([$email]);
 
         return $query->fetch();
+    }
+
+    public function isAdmin(int $userId): bool
+    {
+        $query = $this->db->prepare("SELECT 1 FROM users WHERE id = ? AND role = 'admin'");
+        $query->execute([$userId]);
+
+        return $query->fetchColumn() !== false;
     }
 }
