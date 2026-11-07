@@ -276,3 +276,27 @@ textarea:focus-visible {
     margin-bottom: 0;
     white-space: pre-wrap;
 }
+
+.admin-section {
+    max-width: 640px;
+    margin: 36px auto;
+}
+
+.admin-status-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.admin-status-form select {
+    padding: 8px;
+    border: 1px solid #8b969d;
+    border-radius: 4px;
+    font: inherit;
+}
+
+.admin-status-form .button {
+    margin-top: 0;
+}
