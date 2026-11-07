@@ -21,7 +21,7 @@ Përdoren teknologjitë e syllabusit. Nuk janë përfshirë framework-e ose bibl
 - Menaxhimi i shërbimeve dhe kërkesave nga administratori.
 - Statuset: Në pritje, Në riparim, Përfunduar.
 
-Klientët mund të krijojnë llogari, të dërgojnë kërkesa për riparim dhe të shohin statusin te profili.
+Klientët mund të dërgojnë kërkesa dhe të shohin statusin te profili. Administratori i sheh të gjitha kërkesat dhe mund t’ua ndryshojë statusin.
 
 ## Struktura
 
@@ -47,10 +47,10 @@ Në MySQL, krijoni një përdorues për aplikacionin me fjalëkalimin tuaj:
 ```sql
 CREATE USER 'servis_app'@'localhost' IDENTIFIED BY 'vendos-fjalekalimin-tend';
 GRANT SELECT, INSERT ON servis_telefonash.users TO 'servis_app'@'localhost';
-GRANT SELECT, INSERT ON servis_telefonash.repair_requests TO 'servis_app'@'localhost';
+GRANT SELECT, INSERT, UPDATE (status) ON servis_telefonash.repair_requests TO 'servis_app'@'localhost';
 ```
 
-Nëse e keni konfiguruar projektin më herët, importoni sërish skemën dhe ekzekutoni vetëm `GRANT` për tabelën e re. Skema ruan llogaritë ekzistuese.
+Për një databazë të krijuar para shtimit të panelit, importoni sërish `schema.sql` dhe ekzekutoni `mysql -u root -p < database/shto-rolin.sql` një herë për të shtuar kolonën `role`. Ekzekutoni edhe komandat `GRANT` më sipër. Llogaritë dhe kërkesat ekzistuese ruhen.
 
 Kopjoni `config/database.example.php` si `config/database.php` dhe vendosni fjalëkalimin e përdoruesit MySQL. Ky skedar përjashtohet nga Git.
 
@@ -63,6 +63,16 @@ php -S 127.0.0.1:8085
 Pastaj hapni `http://127.0.0.1:8085` në shfletues. Serveri ndalet me `Ctrl+C`.
 Ky server përdoret vetëm për zhvillim lokal.
 
+## Llogaria e administratorit
+
+Regjistroni një llogari me formularin e faqes. Në MySQL, caktojini rolin duke përdorur emailin e saj:
+
+```sql
+UPDATE servis_telefonash.users SET role = 'admin' WHERE email = 'admin@example.test';
+```
+
+Hyni përsëri me atë llogari dhe zgjidhni **Administrimi** në menu. Regjistrimet e reja marrin rolin e klientit.
+
 ## Gjendja aktuale
 
 - `index.php` – ballina me shërbimet kryesore dhe hapat e riparimit.
@@ -72,6 +82,6 @@ Ky server përdoret vetëm për zhvillim lokal.
 - `database/schema.sql` – tabelat e llogarive dhe të kërkesave.
 - `regjistrimi.php`, `hyrja.php`, `profili.php` dhe `dalja.php` – krijimi i llogarisë, hyrja, profili dhe dalja.
 - `kerkesa.php` – formulari për kërkesë riparimi. Statusi fillestar është “Në pritje”.
+- `admin/index.php` – lista e kërkesave dhe përditësimi i statusit.
 
-Paneli i administratorit dhe ndryshimi i statusit janë hapat e ardhshëm.
 Mos ngarkoni fjalëkalime ose të dhëna reale të klientëve në GitHub.
