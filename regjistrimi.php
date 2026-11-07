@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = 'Shkruaj një adresë emaili të vlefshme.';
     } elseif (strlen($password) < 8 || strlen($password) > 72 || str_contains($password, "\0")) {
-        $error = 'Përdor një fjalëkalim të vlefshëm me 8 deri në 72 shenja. Shkronjat me theks mund të zënë më shumë vend.';
+        $error = 'Fjalëkalimi duhet të ketë të paktën 8 shenja dhe jo më shumë se 72 bajte.';
     } elseif ($password !== $confirmation) {
         $error = 'Fjalëkalimet nuk përputhen.';
     } else {
@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             $error = 'Ky email është regjistruar më herët.';
-        } catch (PDOException | RuntimeException $exception) {
+        } catch (RuntimeException $exception) {
             http_response_code(503);
             $error = 'Regjistrimi nuk është i disponueshëm për momentin.';
         }
