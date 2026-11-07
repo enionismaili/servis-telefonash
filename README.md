@@ -51,7 +51,7 @@ GRANT SELECT, INSERT, UPDATE (status) ON servis_telefonash.repair_requests TO 's
 GRANT SELECT, INSERT, UPDATE, DELETE ON servis_telefonash.services TO 'servis_app'@'localhost';
 ```
 
-Për një databazë të krijuar para shtimit të panelit, importoni sërish `schema.sql` dhe ekzekutoni `mysql -u root -p < database/shto-rolin.sql` një herë për të shtuar kolonën `role`. Ekzekutoni edhe komandat `GRANT` më sipër. Llogaritë dhe kërkesat ekzistuese ruhen.
+Për një databazë të krijuar para shtimit të panelit, importoni sërish `schema.sql` dhe ekzekutoni `mysql -u root -p < database/add-user-role.sql` një herë për të shtuar kolonën `role`. Ekzekutoni edhe komandat `GRANT` më sipër. Llogaritë dhe kërkesat ekzistuese ruhen.
 
 Nëse paneli tashmë punon dhe po shtoni menaxhimin e shërbimeve, importoni sërish `schema.sql` dhe ekzekutoni vetëm komandën `GRANT` për `services`.
 
