@@ -86,6 +86,6 @@ Hyni përsëri me atë llogari dhe zgjidhni **Administrimi** në menu. Regjistri
 - `regjistrimi.php`, `hyrja.php`, `profili.php` dhe `dalja.php` – krijimi i llogarisë, hyrja, profili dhe dalja.
 - `kerkesa.php` – formulari për kërkesë riparimi. Statusi fillestar është “Në pritje”.
 - `admin/index.php` – lista e kërkesave dhe përditësimi i statusit.
-- `admin/sherbimet.php` – shtimi, ndryshimi dhe fshirja e shërbimeve në MySQL. Faqja publike e shërbimeve përdor ende listën e saj në HTML.
+- `admin/services.php` – shtimi, ndryshimi dhe fshirja e shërbimeve në MySQL. Faqja publike e shërbimeve përdor ende listën e saj në HTML.
 
 Mos ngarkoni fjalëkalime ose të dhëna reale të klientëve në GitHub.

@@ -51,7 +51,7 @@ include __DIR__ . '/../includes/header.php';
 <main class="container">
     <section class="section admin-section">
         <h1>Kërkesat për riparim</h1>
-        <p><a href="sherbimet.php">Menaxho shërbimet</a></p>
+        <p><a href="services.php">Menaxho shërbimet</a></p>
 
         <?php if ($statusSaved): ?>
             <p class="form-success" role="status">Statusi u ruajt.</p>

@@ -30,7 +30,7 @@ try {
     } elseif ($isPost && $action === 'delete') {
         if ($services->delete($id)) {
             $_SESSION['service_message'] = 'Shërbimi u fshi.';
-            header('Location: sherbimet.php', true, 303);
+            header('Location: services.php', true, 303);
             exit;
         }
 
@@ -61,7 +61,7 @@ try {
             }
 
             $_SESSION['service_message'] = 'Shërbimi u ruajt.';
-            header('Location: sherbimet.php', true, 303);
+            header('Location: services.php', true, 303);
             exit;
         }
     } elseif ($action !== 'add') {
@@ -110,16 +110,16 @@ include __DIR__ . '/../includes/header.php';
         <?php if ($action === 'delete'): ?>
             <h2>Fshi shërbimin</h2>
             <p>A dëshiron ta fshish shërbimin <strong><?php echo htmlspecialchars($name); ?></strong>?</p>
-            <form method="post" action="sherbimet.php" class="admin-status-form">
+            <form method="post" action="services.php" class="admin-status-form">
                 <input type="hidden" name="form_token" value="<?php echo $_SESSION['form_token']; ?>">
                 <input type="hidden" name="action" value="delete">
                 <input type="hidden" name="id" value="<?php echo (int) $id; ?>">
                 <button type="submit" class="button">Po, fshije</button>
-                <a href="sherbimet.php">Anulo</a>
+                <a href="services.php">Anulo</a>
             </form>
         <?php else: ?>
             <h2><?php echo $action === 'edit' ? 'Ndrysho shërbimin' : 'Shto shërbim'; ?></h2>
-            <form method="post" action="sherbimet.php" class="account-form">
+            <form method="post" action="services.php" class="account-form">
                 <input type="hidden" name="form_token" value="<?php echo $_SESSION['form_token']; ?>">
                 <input type="hidden" name="action" value="<?php echo $action; ?>">
                 <?php if ($action === 'edit'): ?>
@@ -139,7 +139,7 @@ include __DIR__ . '/../includes/header.php';
 
                 <button type="submit" class="button">Ruaj shërbimin</button>
                 <?php if ($action === 'edit'): ?>
-                    <a href="sherbimet.php">Anulo ndryshimin</a>
+                    <a href="services.php">Anulo ndryshimin</a>
                 <?php endif; ?>
             </form>
 
@@ -154,8 +154,8 @@ include __DIR__ . '/../includes/header.php';
                     <p class="repair-description"><?php echo htmlspecialchars($service['description']); ?></p>
                     <p><strong>Çmimi:</strong> <?php echo htmlspecialchars($service['price']); ?> €</p>
                     <div class="admin-status-form">
-                        <a href="sherbimet.php?action=edit&amp;id=<?php echo (int) $service['id']; ?>">Ndrysho</a>
-                        <a href="sherbimet.php?action=delete&amp;id=<?php echo (int) $service['id']; ?>">Fshi</a>
+                        <a href="services.php?action=edit&amp;id=<?php echo (int) $service['id']; ?>">Ndrysho</a>
+                        <a href="services.php?action=delete&amp;id=<?php echo (int) $service['id']; ?>">Fshi</a>
                     </div>
                 </article>
             <?php endforeach; ?>
