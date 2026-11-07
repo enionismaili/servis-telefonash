@@ -21,7 +21,7 @@ Përdoren teknologjitë e syllabusit. Nuk janë përfshirë framework-e ose bibl
 - Menaxhimi i shërbimeve dhe kërkesave nga administratori.
 - Statuset: Në pritje, Në riparim, Përfunduar.
 
-Ballina, shërbimet dhe llogaritë e klientëve janë implementuar.
+Klientët mund të krijojnë llogari, të dërgojnë kërkesa për riparim dhe të shohin statusin te profili.
 
 ## Struktura
 
@@ -47,7 +47,10 @@ Në MySQL, krijoni një përdorues për aplikacionin me fjalëkalimin tuaj:
 ```sql
 CREATE USER 'servis_app'@'localhost' IDENTIFIED BY 'vendos-fjalekalimin-tend';
 GRANT SELECT, INSERT ON servis_telefonash.users TO 'servis_app'@'localhost';
+GRANT SELECT, INSERT ON servis_telefonash.repair_requests TO 'servis_app'@'localhost';
 ```
+
+Nëse e keni konfiguruar projektin më herët, importoni sërish skemën dhe ekzekutoni vetëm `GRANT` për tabelën e re. Skema ruan llogaritë ekzistuese.
 
 Kopjoni `config/database.example.php` si `config/database.php` dhe vendosni fjalëkalimin e përdoruesit MySQL. Ky skedar përjashtohet nga Git.
 
@@ -66,8 +69,9 @@ Ky server përdoret vetëm për zhvillim lokal.
 - `sherbimet.php` – lista e shërbimeve me çmime orientuese, të shkruara në HTML.
 - `includes/header.php` dhe `includes/footer.php` – menuja dhe fundi i përbashkët i faqeve.
 - `assets/css/style.css` – stilet dhe përshtatja për ekranet e vogla.
-- `database/schema.sql` – tabela e llogarive të klientëve.
+- `database/schema.sql` – tabelat e llogarive dhe të kërkesave.
 - `regjistrimi.php`, `hyrja.php`, `profili.php` dhe `dalja.php` – krijimi i llogarisë, hyrja, profili dhe dalja.
+- `kerkesa.php` – formulari për kërkesë riparimi. Statusi fillestar është “Në pritje”.
 
-Kërkesat për riparim dhe paneli i administratorit janë hapat e ardhshëm.
+Paneli i administratorit dhe ndryshimi i statusit janë hapat e ardhshëm.
 Mos ngarkoni fjalëkalime ose të dhëna reale të klientëve në GitHub.
