@@ -3,6 +3,7 @@
 require_once __DIR__ . '/access.php';
 require_once __DIR__ . '/Service.php';
 
+// Lidhjet hapin formen, kurse POST dergon ndryshimin.
 $isPost = $_SERVER['REQUEST_METHOD'] === 'POST';
 $action = $isPost ? formValue('action') : ($_GET['action'] ?? 'add');
 $id = filter_var($isPost ? formValue('id') : ($_GET['id'] ?? ''), FILTER_VALIDATE_INT, [
@@ -28,6 +29,7 @@ try {
         $error = 'Zgjidh një veprim dhe një shërbim të vlefshëm.';
         $action = 'add';
     } elseif ($isPost && $action === 'delete') {
+        // Sherbimi fshihet pasi dergohet formulari i konfirmimit.
         if ($services->delete($id)) {
             $_SESSION['service_message'] = 'Shërbimi u fshi.';
             header('Location: services.php', true, 303);
@@ -40,6 +42,7 @@ try {
     } elseif ($isPost) {
         $name = trim(formValue('name'));
         $description = trim(formValue('description'));
+        // Ne databaze e dergojme cmimin me pike, edhe kur shkruhet me presje.
         $price = str_replace(',', '.', trim(formValue('price')));
 
         if ($name === '' || $description === ''
@@ -65,6 +68,7 @@ try {
             exit;
         }
     } elseif ($action !== 'add') {
+        // I marrim te dhenat per ndryshim ose per konfirmim te fshirjes.
         $service = $services->find($id);
 
         if ($service === false) {
