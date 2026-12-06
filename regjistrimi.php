@@ -48,44 +48,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$pageTitle = 'Regjistrimi';
-$currentPage = 'register';
-include __DIR__ . '/includes/header.php';
-?>
-
-<main class="container">
-    <section class="account-panel">
-        <h1>Regjistrimi</h1>
-
-        <?php if ($error !== ''): ?>
-            <p class="form-error" role="alert"><?php echo htmlspecialchars($error); ?></p>
-        <?php endif; ?>
-
-        <form method="post" class="account-form">
-            <input type="hidden" name="form_token" value="<?php echo $_SESSION['form_token']; ?>">
-
-            <label for="name">Emri</label>
-            <input id="name" name="name" autocomplete="name" maxlength="100" required
-                value="<?php echo htmlspecialchars($name); ?>">
-
-            <label for="email">Emaili</label>
-            <input type="email" id="email" name="email" autocomplete="email" maxlength="254" required
-                value="<?php echo htmlspecialchars($email); ?>">
-
-            <label for="password">Fjalëkalimi</label>
-            <input type="password" id="password" name="password" autocomplete="new-password"
-                minlength="8" maxlength="72" required>
-
-            <label for="confirmation">Përsërit fjalëkalimin</label>
-            <input type="password" id="confirmation" name="confirmation" autocomplete="new-password"
-                minlength="8" maxlength="72" required>
-
-            <button type="submit" class="button">Regjistrohu</button>
-        </form>
-
-        <p>Ke llogari? <a href="hyrja.php">Hyr këtu</a>.</p>
-    </section>
-</main>
-
-<script src="assets/js/regjistrimi.js" defer></script>
-<?php include __DIR__ . '/includes/footer.php'; ?>
+require_once __DIR__ . '/includes/customer-view.php';
+renderCustomerPage('regjistrimi', 'Regjistrimi', 'register', [
+    'token' => htmlspecialchars($_SESSION['form_token']),
+    'error' => customerMessage('error', $error),
+    'name' => htmlspecialchars($name),
+    'email' => htmlspecialchars($email),
+]);
