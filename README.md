@@ -29,6 +29,7 @@ Klientët mund të dërgojnë kërkesa dhe të shohin statusin te profili. Admin
 - `assets/js/` – JavaScript.
 - `assets/images/` – fotografitë.
 - `includes/` – pjesët e përbashkëta të faqeve.
+- `html/` – skedarët HTML të pjesës së klientëve, që ngarkohen nga faqet PHP.
 - `classes/` – klasat bazike PHP.
 - `config/` – konfigurimi lokal.
 - `admin/` – faqet e administratorit.
@@ -79,13 +80,13 @@ Hyni përsëri me atë llogari dhe zgjidhni **Administrimi** në menu. Regjistri
 ## Gjendja aktuale
 
 - `index.php` – ballina me shërbimet kryesore dhe hapat e riparimit.
-- `sherbimet.php` – lista e shërbimeve me çmime orientuese, të shkruara në HTML.
+- `sherbimet.php` – çmimorja me shërbimet që publikon administratori.
 - `includes/header.php` dhe `includes/footer.php` – menuja dhe fundi i përbashkët i faqeve.
 - `assets/css/style.css` – stilet dhe përshtatja për ekranet e vogla.
 - `database/schema.sql` – tabelat e llogarive dhe të kërkesave.
 - `regjistrimi.php`, `hyrja.php`, `profili.php` dhe `dalja.php` – krijimi i llogarisë, hyrja, profili dhe dalja.
 - `kerkesa.php` – formulari për kërkesë riparimi. Statusi fillestar është “Në pritje”.
 - `admin/index.php` – lista e kërkesave dhe përditësimi i statusit.
-- `admin/services.php` – shtimi, ndryshimi dhe fshirja e shërbimeve në MySQL. Faqja publike e shërbimeve përdor ende listën e saj në HTML.
+- `admin/services.php` – shtimi, ndryshimi dhe fshirja e shërbimeve në MySQL. Në një databazë të re, çmimorja është bosh derisa të shtohet shërbimi i parë.
 
 Mos ngarkoni fjalëkalime ose të dhëna reale të klientëve në GitHub.
