@@ -35,7 +35,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['user_name'] = $user['name'];
                 $_SESSION['user_role'] = $user['role'];
 
-                header('Location: profili.php', true, 303);
+                $destination = !empty($_SESSION['open_repair_form']) ? 'kerkesa.php' : 'profili.php';
+                unset($_SESSION['open_repair_form']);
+                header('Location: ' . $destination, true, 303);
                 exit;
             }
         } catch (RuntimeException $exception) {

@@ -5,6 +5,7 @@ require_once __DIR__ . '/classes/Database.php';
 require_once __DIR__ . '/classes/RepairRequest.php';
 
 if (!isset($_SESSION['user_id'])) {
+    $_SESSION['open_repair_form'] = true;
     header('Location: hyrja.php');
     exit;
 }
