@@ -16,7 +16,9 @@
                 value="{{model}}">
 
             <label for="description">Përshkrimi i problemit</label>
-            <textarea id="description" name="description" rows="5" maxlength="1000" required>{{description}}</textarea>
+            <textarea id="description" name="description" rows="5" maxlength="1000"
+                aria-describedby="description-limit" required>{{description}}</textarea>
+            <p id="description-limit" class="field-hint">Deri në 1000 shenja.</p>
 
             <button type="submit" class="button">Dërgo kërkesën</button>
         </form>

@@ -26,3 +26,15 @@ if (searchField) {
     searchField.addEventListener('input', filterServices);
     filterServices();
 }
+
+const descriptionField = document.getElementById('description');
+
+if (descriptionField) {
+    const limit = document.getElementById('description-limit');
+    function updateDescriptionCount() {
+        limit.textContent = `${descriptionField.value.length} / ${descriptionField.maxLength} shenja`;
+    }
+
+    descriptionField.addEventListener('input', updateDescriptionCount);
+    updateDescriptionCount();
+}
