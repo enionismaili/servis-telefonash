@@ -47,38 +47,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$pageTitle = 'Kërkesë për riparim';
-$currentPage = 'request';
-include __DIR__ . '/includes/header.php';
-?>
-
-<main class="container">
-    <section class="account-panel">
-        <h1>Kërkesë për riparim</h1>
-
-        <?php if ($error !== ''): ?>
-            <p class="form-error" role="alert"><?php echo htmlspecialchars($error); ?></p>
-        <?php endif; ?>
-
-        <form method="post" class="account-form">
-            <input type="hidden" name="form_token" value="<?php echo $_SESSION['form_token']; ?>">
-
-            <label for="brand">Marka e telefonit</label>
-            <input id="brand" name="brand" maxlength="60" required
-                value="<?php echo htmlspecialchars($brand); ?>">
-
-            <label for="model">Modeli</label>
-            <input id="model" name="model" maxlength="80" required
-                value="<?php echo htmlspecialchars($model); ?>">
-
-            <label for="description">Përshkrimi i problemit</label>
-            <textarea id="description" name="description" rows="5" maxlength="1000" required><?php echo htmlspecialchars($description); ?></textarea>
-
-            <button type="submit" class="button">Dërgo kërkesën</button>
-        </form>
-
-        <p><a href="profili.php">Kthehu te kërkesat e mia</a></p>
-    </section>
-</main>
-
-<?php include __DIR__ . '/includes/footer.php'; ?>
+require_once __DIR__ . '/includes/customer-view.php';
+renderCustomerPage('kerkesa', 'Kërkesë për riparim', 'request', [
+    'token' => htmlspecialchars($_SESSION['form_token']),
+    'error' => customerMessage('error', $error),
+    'brand' => htmlspecialchars($brand),
+    'model' => htmlspecialchars($model),
+    'description' => htmlspecialchars($description),
+]);
