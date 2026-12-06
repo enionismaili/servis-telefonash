@@ -1,0 +1,23 @@
+<main id="main-content" class="container">
+    <section class="account-panel">
+        <h1>Hyrja</h1>
+
+        {{success}}
+        {{error}}
+
+        <form method="post" class="account-form">
+            <input type="hidden" name="form_token" value="{{token}}">
+
+            <label for="email">Emaili</label>
+            <input type="email" id="email" name="email" autocomplete="username" maxlength="254" required
+                value="{{email}}">
+
+            <label for="password">Fjalëkalimi</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" required>
+
+            <button type="submit" class="button">Hyr</button>
+        </form>
+
+        <p>S’ke llogari? <a href="regjistrimi.php">Regjistrohu</a>.</p>
+    </section>
+</main>

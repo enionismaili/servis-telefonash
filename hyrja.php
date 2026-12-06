@@ -45,38 +45,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$pageTitle = 'Hyrja';
-$currentPage = 'login';
-include __DIR__ . '/includes/header.php';
-?>
-
-<main class="container">
-    <section class="account-panel">
-        <h1>Hyrja</h1>
-
-        <?php if ($registered): ?>
-            <p class="form-success" role="status">Llogaria u krijua. Tani mund të hysh.</p>
-        <?php endif; ?>
-
-        <?php if ($error !== ''): ?>
-            <p class="form-error" role="alert"><?php echo htmlspecialchars($error); ?></p>
-        <?php endif; ?>
-
-        <form method="post" class="account-form">
-            <input type="hidden" name="form_token" value="<?php echo $_SESSION['form_token']; ?>">
-
-            <label for="email">Emaili</label>
-            <input type="email" id="email" name="email" autocomplete="username" maxlength="254" required
-                value="<?php echo htmlspecialchars($email); ?>">
-
-            <label for="password">Fjalëkalimi</label>
-            <input type="password" id="password" name="password" autocomplete="current-password" required>
-
-            <button type="submit" class="button">Hyr</button>
-        </form>
-
-        <p>S’ke llogari? <a href="regjistrimi.php">Regjistrohu</a>.</p>
-    </section>
-</main>
-
-<?php include __DIR__ . '/includes/footer.php'; ?>
+require_once __DIR__ . '/includes/customer-view.php';
+renderCustomerPage('hyrja', 'Hyrja', 'login', [
+    'token' => htmlspecialchars($_SESSION['form_token']),
+    'error' => customerMessage('error', $error),
+    'success' => customerMessage('success', $registered ? 'Llogaria u krijua. Tani mund të hysh.' : ''),
+    'email' => htmlspecialchars($email),
+]);
