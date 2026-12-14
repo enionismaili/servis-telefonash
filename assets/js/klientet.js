@@ -38,3 +38,26 @@ if (descriptionField) {
     descriptionField.addEventListener('input', updateDescriptionCount);
     updateDescriptionCount();
 }
+
+const togglePassword = document.getElementById('toggle-password');
+
+if (togglePassword) {
+    const pass = document.getElementById('password');
+    togglePassword.addEventListener('click', () => {
+        pass.type = pass.type === 'password' ? 'text' : 'password';
+        togglePassword.textContent = pass.type === 'password' ? 'Shfaq fjalëkalimin' : 'Fshih fjalëkalimin';
+    });
+}
+
+const nextTip = document.getElementById('next-tip');
+
+if (nextTip) {
+    const tips = document.querySelectorAll('.tip');
+    let i = 0;
+    nextTip.addEventListener('click', () => {
+        i = (i + 1) % tips.length;
+        tips.forEach((tip, index) => {
+            tip.hidden = index !== i;
+        });
+    });
+}

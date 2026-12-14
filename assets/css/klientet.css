@@ -297,6 +297,30 @@
     color: var(--muted);
 }
 
+.tips {
+    margin-top: 40px;
+}
+
+.tip-slider {
+    max-width: 640px;
+    padding: 18px 22px;
+    margin-bottom: 12px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--highlight);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.tip {
+    margin: 0;
+}
+
+#toggle-password {
+    margin-bottom: 8px;
+    padding: 6px 12px;
+    font-size: 0.875rem;
+}
+
 .customer-page main a:not(.button) {
     color: #375d32;
     text-underline-offset: 3px;
