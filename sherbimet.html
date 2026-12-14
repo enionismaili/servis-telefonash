@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shërbimet | Servis telefonash</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/klientet.css">
+    <script src="assets/js/klientet.js" defer></script>
+</head>
+<body class="customer-page">
+    <a class="skip-link" href="#main-content">Kalo te përmbajtja</a>
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="site-name customer-brand" href="index.html">
+                <span class="brand-mark" aria-hidden="true"><span></span></span>
+                <span>Servis<span class="brand-accent">.</span><small>telefonash</small></span>
+            </a>
+            <nav aria-label="Menuja kryesore">
+                <a href="index.html">Ballina</a>
+                <a href="sherbimet.html" aria-current="page">Shërbimet</a>
+                <a href="kerkesa.html">Kërko riparim</a>
+                <a href="hyrja.html">Hyrja</a>
+                <a href="regjistrimi.html">Regjistrimi</a>
+            </nav>
+        </div>
+    </header>
+    <main id="main-content" class="container">
+        <section class="page-intro">
+            <h1>Shërbimet dhe çmimet</h1>
+            <p id="price-note" class="note">Çmimet janë orientuese. Çmimi përfundimtar varet nga modeli dhe gjendja e telefonit.</p>
+        </section>
+
+        <section class="section" aria-label="Çmimorja">
+            <div class="service-search" hidden>
+                <label for="service-search">Kërko shërbim</label>
+                <input id="service-search" type="search" placeholder="P.sh. ekran ose bateri" aria-controls="service-prices">
+                <p role="status" id="service-results"></p>
+            </div>
+            <div class="table-wrapper" role="region" aria-label="Çmimorja e shërbimeve" tabindex="0">
+                <table id="service-prices" aria-describedby="price-note">
+                    <caption>Çmimorja e riparimeve</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Shërbimi</th>
+                            <th scope="col">Përshkrimi</th>
+                            <th scope="col">Çmimi nga</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Ndërrim ekrani</th>
+                            <td>Zëvendësimi i ekranit të dëmtuar.</td>
+                            <td>30,00 €</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Ndërrim baterie</th>
+                            <td>Zëvendësimi i baterisë së konsumuar.</td>
+                            <td>15,00 €</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Riparim i portës së karikimit</th>
+                            <td>Kontrolli dhe riparimi i portës së karikimit.</td>
+                            <td>15,00 €</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Rregullim i softuerit</th>
+                            <td>Kontrolli i problemeve me sistemin dhe aplikacionet.</td>
+                            <td>10,00 €</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <a class="button" href="kerkesa.html">Kërko riparim</a>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="container customer-footer">
+            <p>&copy; 2026 Servis telefonash <span>· Projekt studentor UBT</span></p>
+            <a href="sherbimet.html">Shërbimet dhe çmimet</a>
+        </div>
+    </footer>
+</body>
+</html>

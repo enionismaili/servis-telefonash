@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hyrja | Servis telefonash</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/klientet.css">
+    <script src="assets/js/klientet.js" defer></script>
+</head>
+<body class="customer-page">
+    <a class="skip-link" href="#main-content">Kalo te përmbajtja</a>
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="site-name customer-brand" href="index.html">
+                <span class="brand-mark" aria-hidden="true"><span></span></span>
+                <span>Servis<span class="brand-accent">.</span><small>telefonash</small></span>
+            </a>
+            <nav aria-label="Menuja kryesore">
+                <a href="index.html">Ballina</a>
+                <a href="sherbimet.html">Shërbimet</a>
+                <a href="kerkesa.html">Kërko riparim</a>
+                <a href="hyrja.html" aria-current="page">Hyrja</a>
+                <a href="regjistrimi.html">Regjistrimi</a>
+            </nav>
+        </div>
+    </header>
+    <main id="main-content" class="container">
+        <section class="account-panel">
+            <h1>Hyrja</h1>
+
+            <form class="account-form">
+                <label for="email">Emaili</label>
+                <input type="email" id="email" name="email" autocomplete="username" maxlength="254" required>
+
+                <label for="password">Fjalëkalimi</label>
+                <input type="password" id="password" name="password" autocomplete="current-password" required>
+
+                <button type="submit" class="button">Hyr</button>
+            </form>
+
+            <p>S’ke llogari? <a href="regjistrimi.html">Regjistrohu</a>.</p>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="container customer-footer">
+            <p>&copy; 2026 Servis telefonash <span>· Projekt studentor UBT</span></p>
+            <a href="sherbimet.html">Shërbimet dhe çmimet</a>
+        </div>
+    </footer>
+</body>
+</html>
