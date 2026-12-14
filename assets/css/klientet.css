@@ -238,7 +238,7 @@
     background: #ffffff16;
 }
 
-.customer-page :is(a, button, input, textarea, .table-wrapper):focus-visible {
+.customer-page :is(a, button, input, select, textarea, .table-wrapper):focus-visible {
     outline: 3px solid #4c7447;
     outline-offset: 3px;
 }
@@ -328,6 +328,7 @@
 
 .customer-page .account-form input:not([type="hidden"]),
 .customer-page .account-form textarea,
+.customer-page .account-form select,
 .service-search input {
     width: 100%;
     padding: 10px 12px;
@@ -336,6 +337,39 @@
     color: var(--ink);
     background: #fff;
     font: inherit;
+}
+
+.customer-page .account-form select {
+    margin-bottom: 8px;
+}
+
+.customer-page .account-form input[type="radio"],
+.customer-page .account-form input[type="checkbox"] {
+    width: auto;
+    margin: 0 6px 0 0;
+    padding: 0;
+    accent-color: var(--forest);
+}
+
+.choice-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    width: 100%;
+    margin: 0 0 8px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+}
+
+.choice-group legend {
+    padding: 0 4px;
+    font-weight: 650;
+}
+
+.customer-page .account-form .choice-group label,
+.customer-page .account-form .checkbox-label {
+    font-weight: 400;
 }
 
 .service-search {

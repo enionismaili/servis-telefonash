@@ -30,6 +30,22 @@
             <h1>Kërkesë për riparim</h1>
 
             <form class="account-form">
+                <label for="service">Lloji i problemit</label>
+                <select id="service" name="service" required>
+                    <option value="">Zgjidh një opsion</option>
+                    <option value="ekran">Ekran i thyer</option>
+                    <option value="bateri">Bateri</option>
+                    <option value="karikim">Porta e karikimit</option>
+                    <option value="softuer">Softuer</option>
+                    <option value="tjeter">Tjetër</option>
+                </select>
+
+                <fieldset class="choice-group">
+                    <legend>Urgjenca</legend>
+                    <label><input type="radio" name="urgjenca" value="normale" checked> Normale</label>
+                    <label><input type="radio" name="urgjenca" value="urgjente"> Urgjente</label>
+                </fieldset>
+
                 <label for="brand">Marka e telefonit</label>
                 <input id="brand" name="brand" maxlength="60" required>
 
