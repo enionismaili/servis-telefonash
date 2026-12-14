@@ -315,6 +315,11 @@
     margin: 0;
 }
 
+.tip-buttons {
+    display: flex;
+    gap: 10px;
+}
+
 #toggle-password {
     margin-bottom: 8px;
     padding: 6px 12px;

@@ -49,15 +49,26 @@ if (togglePassword) {
     });
 }
 
+const prevTip = document.getElementById('prev-tip');
 const nextTip = document.getElementById('next-tip');
 
-if (nextTip) {
+if (prevTip && nextTip) {
     const tips = document.querySelectorAll('.tip');
     let i = 0;
-    nextTip.addEventListener('click', () => {
-        i = (i + 1) % tips.length;
+
+    function showTip() {
         tips.forEach((tip, index) => {
             tip.hidden = index !== i;
         });
+    }
+
+    prevTip.addEventListener('click', () => {
+        i = (i - 1 + tips.length) % tips.length;
+        showTip();
+    });
+
+    nextTip.addEventListener('click', () => {
+        i = (i + 1) % tips.length;
+        showTip();
     });
 }
