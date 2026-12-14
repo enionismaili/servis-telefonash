@@ -279,8 +279,7 @@
 }
 
 .repair-steps li,
-.customer-page .account-panel,
-.customer-page .repair-item {
+.customer-page .account-panel {
     padding: clamp(18px, 3vw, 30px);
     border: 1px solid var(--line);
     border-radius: 16px;
@@ -349,12 +348,7 @@
     box-shadow: 0 12px 28px #263c240a;
 }
 
-.customer-page .repair-section {
-    max-width: 680px;
-}
-
-.customer-page .account-panel > p:last-child,
-.customer-page .repair-item > p:last-child {
+.customer-page .account-panel > p:last-child {
     margin-bottom: 0;
 }
 
@@ -448,24 +442,6 @@
     margin: -6px 0 0;
     color: var(--muted);
     font-size: 0.875rem;
-}
-
-.repair-status {
-    display: inline-block;
-    padding: 1px 9px;
-    border-radius: 18px;
-    background: #fff3d7;
-    color: #704a07;
-}
-
-.repair-status[data-status="in_progress"] {
-    background: #e4efff;
-    color: #19467d;
-}
-
-.repair-status[data-status="completed"] {
-    background: #dff3e7;
-    color: #226037;
 }
 
 .customer-page .site-footer {
