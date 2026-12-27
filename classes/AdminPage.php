@@ -13,6 +13,21 @@ abstract class AdminPage extends Page
         $this->allowOnlyAdmin();
     }
 
+    // Nese databaza nuk punon, ne vend te permbajtjes shfaqet nje mesazh.
+    protected function showSafely(callable $part): void
+    {
+        ob_start();
+
+        try {
+            $part();
+            ob_end_flush();
+        } catch (RuntimeException $exception) {
+            ob_end_clean();
+            error_log($exception->getMessage());
+            echo '<p class="note" role="alert">Të dhënat nuk mund të lexohen për momentin.</p>';
+        }
+    }
+
     private function allowOnlyAdmin(): void
     {
         if (!$this->session->isLoggedIn()) {

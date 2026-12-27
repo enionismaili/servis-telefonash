@@ -14,23 +14,17 @@ class DashboardPage extends AdminPage
 
         <section class="section" aria-labelledby="summary-title">
             <h2 id="summary-title">Gjendja e servisit</h2>
-            <?php $this->summary(); ?>
+            <?php $this->showSafely(fn() => $this->summary()); ?>
+            <a class="button" href="kerkesat.php">Menaxho kërkesat</a>
         </section>
         <?php
     }
 
     private function summary(): void
     {
-        try {
-            $numbers = $this->numbers();
-        } catch (RuntimeException $exception) {
-            error_log($exception->getMessage());
-            echo '<p class="note" role="alert">Të dhënat nuk mund të lexohen për momentin.</p>';
-            return;
-        }
         ?>
             <ul class="summary">
-<?php foreach ($numbers as $label => $number): ?>
+<?php foreach ($this->numbers() as $label => $number): ?>
                 <li><strong><?= $number ?></strong> <?= $label ?></li>
 <?php endforeach; ?>
             </ul>
