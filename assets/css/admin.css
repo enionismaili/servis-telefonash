@@ -31,3 +31,9 @@
     font-weight: 400;
     overflow-wrap: anywhere;
 }
+
+.field-error {
+    margin: -4px 0 0;
+    color: #a12622;
+    font-size: 0.875rem;
+}

@@ -9,6 +9,7 @@ class RequestsPage extends AdminPage
         ?>
         <section class="page-intro">
             <h1>Kërkesat për riparim</h1>
+            <a class="button" href="kerkesa.php">Shto kërkesë</a>
         </section>
 
         <section class="section" aria-label="Lista e kërkesave">

@@ -32,4 +32,29 @@ class RepairRequest
              ORDER BY r.created_at DESC, r.id DESC'
         )->fetchAll();
     }
+
+    public function create(array $request): void
+    {
+        $query = $this->database->prepare(
+            'INSERT INTO repair_requests
+                (user_id, service_id, brand, model, description, urgency, status)
+             VALUES
+                (:user_id, :service_id, :brand, :model, :description, :urgency, :status)'
+        );
+        $query->execute($request);
+    }
+
+    // Per listat e formularit: ID-ja dhe teksti qe shfaqet.
+    public function clients(): array
+    {
+        return $this->database->query(
+            "SELECT id, CONCAT(name, ' (', email, ')') FROM users ORDER BY name"
+        )->fetchAll(PDO::FETCH_KEY_PAIR);
+    }
+
+    public function services(): array
+    {
+        return $this->database->query('SELECT id, name FROM services ORDER BY name')
+            ->fetchAll(PDO::FETCH_KEY_PAIR);
+    }
 }
