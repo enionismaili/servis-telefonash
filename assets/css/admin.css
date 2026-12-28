@@ -23,6 +23,14 @@
     line-height: 1.2;
 }
 
+.thumbnail {
+    display: block;
+    width: 64px;
+    height: 64px;
+    border-radius: 9px;
+    object-fit: cover;
+}
+
 .request-text {
     max-width: 260px;
     margin: 4px 0 0;

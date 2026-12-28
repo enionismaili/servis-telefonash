@@ -15,6 +15,7 @@ class RequestFormPage extends AdminPage
         'description' => '',
         'urgency' => 'normal',
         'status' => 'pending',
+        'photo' => null,
     ];
 
     public function __construct()
@@ -51,13 +52,14 @@ class RequestFormPage extends AdminPage
     protected function submit(): void
     {
         try {
-            $this->errors = $this->check();
+            $photo = new Photo('photo');
+            $this->errors = $this->check($photo);
 
             if ($this->errors !== []) {
                 return;
             }
 
-            $this->save();
+            $this->save($photo);
         } catch (RuntimeException $exception) {
             error_log($exception->getMessage());
             $this->errors['form'] = 'Kërkesa nuk u ruajt. Provo përsëri.';
@@ -68,7 +70,7 @@ class RequestFormPage extends AdminPage
         $this->redirect('kerkesat.php');
     }
 
-    private function check(): array
+    private function check(Photo $photo): array
     {
         $requests = $this->requests();
         $validator = new Validator($_POST);
@@ -81,20 +83,38 @@ class RequestFormPage extends AdminPage
             'description' => $validator->text('description', 'Përshkrimi', 1000),
             'urgency' => $validator->choice('urgency', array_keys(RepairRequest::URGENCIES)),
             'status' => $validator->choice('status', array_keys(RepairRequest::STATUSES)),
+            'photo' => $this->values['photo'],
         ];
+
+        if ($photo->isChosen() && $photo->error() !== '') {
+            $validator->addError('photo', $photo->error());
+        }
 
         return $validator->errors();
     }
 
-    private function save(): void
+    private function save(Photo $photo): void
     {
+        $oldPhoto = $this->values['photo'];
+        $newPhoto = $photo->isChosen() ? $photo->save() : null;
         $request = $this->values;
+        $request['photo'] = $newPhoto ?? $oldPhoto;
         $request['service_id'] = $request['service_id'] === '' ? null : $request['service_id'];
 
-        if ($this->id === null) {
-            $this->requests()->create($request);
-        } else {
-            $this->requests()->update($this->id, $request);
+        try {
+            if ($this->id === null) {
+                $this->requests()->create($request);
+            } else {
+                $this->requests()->update($this->id, $request);
+            }
+        } catch (PDOException $exception) {
+            // Pa kerkesen, fotoja e re do te mbetej pa perdorim.
+            Photo::delete($newPhoto);
+            throw $exception;
+        }
+
+        if ($newPhoto !== null) {
+            Photo::delete($oldPhoto);
         }
     }
 
@@ -124,7 +144,7 @@ class RequestFormPage extends AdminPage
     {
         $requests = $this->requests();
         ?>
-            <form class="account-form" method="post">
+            <form class="account-form" method="post" enctype="multipart/form-data">
                 <?= $this->tokenField() ?>
                 <?php $this->error('form'); ?>
 
@@ -156,6 +176,14 @@ class RequestFormPage extends AdminPage
 
                 <label for="status">Statusi</label>
                 <?php $this->select('status', RepairRequest::STATUSES, true); ?>
+
+                <label for="photo">Fotoja e telefonit</label>
+<?php if ($this->values['photo'] !== null): ?>
+                <img class="thumbnail" src="../uploads/<?= $this->escape($this->values['photo']) ?>" alt="Fotoja e tanishme e telefonit">
+<?php endif; ?>
+                <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-hint">
+                <p id="photo-hint" class="field-hint">Opsionale. JPG, PNG ose WebP, deri në 2 MB.</p>
+                <?php $this->error('photo'); ?>
 
                 <button type="submit" class="button">Ruaj</button>
             </form>

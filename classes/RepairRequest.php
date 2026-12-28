@@ -45,9 +45,9 @@ class RepairRequest
     {
         $query = $this->database->prepare(
             'INSERT INTO repair_requests
-                (user_id, service_id, brand, model, description, urgency, status)
+                (user_id, service_id, brand, model, description, urgency, status, photo)
              VALUES
-                (:user_id, :service_id, :brand, :model, :description, :urgency, :status)'
+                (:user_id, :service_id, :brand, :model, :description, :urgency, :status, :photo)'
         );
         $query->execute($request);
     }
@@ -57,7 +57,7 @@ class RepairRequest
         $query = $this->database->prepare(
             'UPDATE repair_requests
              SET user_id = :user_id, service_id = :service_id, brand = :brand, model = :model,
-                 description = :description, urgency = :urgency, status = :status
+                 description = :description, urgency = :urgency, status = :status, photo = :photo
              WHERE id = :id'
         );
         $query->execute($request + ['id' => $id]);

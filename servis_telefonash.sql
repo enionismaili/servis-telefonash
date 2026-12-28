@@ -44,6 +44,7 @@ CREATE TABLE repair_requests (
     description VARCHAR(1000) NOT NULL,
     urgency ENUM('normal', 'urgent') NOT NULL DEFAULT 'normal',
     status ENUM('pending', 'in_progress', 'completed', 'cancelled') NOT NULL DEFAULT 'pending',
+    photo VARCHAR(100) NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
     FOREIGN KEY (service_id) REFERENCES services(id) ON DELETE SET NULL

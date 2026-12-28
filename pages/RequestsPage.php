@@ -18,6 +18,7 @@ class RequestsPage extends AdminPage
                 $this->session->setMessage('Kërkesa nuk u gjet.');
             } else {
                 $requests->delete($id);
+                Photo::delete($request['photo']);
                 $this->session->setMessage('Kërkesa u fshi.');
             }
         } catch (RuntimeException $exception) {
@@ -55,6 +56,7 @@ class RequestsPage extends AdminPage
                 <table>
                     <thead>
                         <tr>
+                            <th scope="col">Foto</th>
                             <th scope="col">Telefoni</th>
                             <th scope="col">Klienti</th>
                             <th scope="col">Shërbimi</th>
@@ -79,6 +81,13 @@ class RequestsPage extends AdminPage
         $phone = $this->escape($request['brand'] . ' ' . $request['model']);
         ?>
                         <tr>
+                            <td>
+<?php if ($request['photo'] !== null): ?>
+                                <img class="thumbnail" src="../uploads/<?= $this->escape($request['photo']) ?>" alt="<?= $phone ?>">
+<?php else: ?>
+                                –
+<?php endif; ?>
+                            </td>
                             <th scope="row"><?= $phone ?><p class="request-text"><?= $this->escape($request['description']) ?></p></th>
                             <td><?= $this->escape($request['client']) ?></td>
                             <td><?= $this->escape($request['service'] ?? 'Pa shërbim') ?></td>
