@@ -1,9 +1,11 @@
 <?php
 
+// I njejti formular perdoret per kerkese te re dhe per ndryshim.
 class RequestFormPage extends AdminPage
 {
     protected string $title = 'Kërkesë e re';
 
+    private ?int $id = null;
     private array $errors = [];
     private array $values = [
         'user_id' => '',
@@ -14,6 +16,37 @@ class RequestFormPage extends AdminPage
         'urgency' => 'normal',
         'status' => 'pending',
     ];
+
+    public function __construct()
+    {
+        parent::__construct();
+
+        if (isset($_GET['id'])) {
+            $this->title = 'Ndrysho kërkesën';
+            $this->load();
+        }
+    }
+
+    private function load(): void
+    {
+        $id = filter_var($_GET['id'], FILTER_VALIDATE_INT);
+
+        try {
+            $request = $id ? $this->requests()->find($id) : null;
+        } catch (RuntimeException $exception) {
+            error_log($exception->getMessage());
+            $this->session->setMessage('Kërkesa nuk mund të hapet për momentin.');
+            $this->redirect('kerkesat.php');
+        }
+
+        if ($request === null) {
+            $this->session->setMessage('Kërkesa nuk u gjet.');
+            $this->redirect('kerkesat.php');
+        }
+
+        $this->id = $id;
+        $this->values = array_intersect_key($request, $this->values);
+    }
 
     protected function submit(): void
     {
@@ -31,7 +64,7 @@ class RequestFormPage extends AdminPage
             return;
         }
 
-        $this->session->setMessage('Kërkesa u shtua.');
+        $this->session->setMessage($this->id === null ? 'Kërkesa u shtua.' : 'Ndryshimet u ruajtën.');
         $this->redirect('kerkesat.php');
     }
 
@@ -58,7 +91,11 @@ class RequestFormPage extends AdminPage
         $request = $this->values;
         $request['service_id'] = $request['service_id'] === '' ? null : $request['service_id'];
 
-        $this->requests()->create($request);
+        if ($this->id === null) {
+            $this->requests()->create($request);
+        } else {
+            $this->requests()->update($this->id, $request);
+        }
     }
 
     private function requests(): RepairRequest

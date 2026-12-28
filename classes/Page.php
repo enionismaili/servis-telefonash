@@ -39,7 +39,7 @@ abstract class Page
     {
         if (!$this->session->validToken($_POST['form_token'] ?? null)) {
             $this->session->setMessage('Formulari nuk u dërgua si duhet. Provo përsëri.');
-            $this->redirect($this->currentFile());
+            $this->redirect($this->currentAddress());
         }
     }
 
@@ -79,9 +79,12 @@ abstract class Page
         return $links + ['profili.php' => 'Profili', 'dalja.php' => 'Dalja'];
     }
 
-    private function currentFile(): string
+    // Ruhet edhe pjesa pas ?, qe te hapet e njejta kerkese.
+    private function currentAddress(): string
     {
-        return basename($_SERVER['SCRIPT_NAME']);
+        $query = $_SERVER['QUERY_STRING'] ?? '';
+
+        return basename($_SERVER['SCRIPT_NAME']) . ($query === '' ? '' : '?' . $query);
     }
 
     private function isCurrent(string $file): bool

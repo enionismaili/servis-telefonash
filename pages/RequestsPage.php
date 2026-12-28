@@ -3,6 +3,30 @@
 class RequestsPage extends AdminPage
 {
     protected string $title = 'Kërkesat';
+    protected array $scripts = ['admin.js'];
+
+    // Ne kete faqe me POST vjen vetem fshirja.
+    protected function submit(): void
+    {
+        $id = filter_var($_POST['delete_id'] ?? null, FILTER_VALIDATE_INT);
+
+        try {
+            $requests = new RepairRequest(Database::connect());
+            $request = $id ? $requests->find($id) : null;
+
+            if ($request === null) {
+                $this->session->setMessage('Kërkesa nuk u gjet.');
+            } else {
+                $requests->delete($id);
+                $this->session->setMessage('Kërkesa u fshi.');
+            }
+        } catch (RuntimeException $exception) {
+            error_log($exception->getMessage());
+            $this->session->setMessage('Kërkesa nuk u fshi. Provo përsëri.');
+        }
+
+        $this->redirect('kerkesat.php');
+    }
 
     protected function content(): void
     {
@@ -37,6 +61,7 @@ class RequestsPage extends AdminPage
                             <th scope="col">Urgjenca</th>
                             <th scope="col">Statusi</th>
                             <th scope="col">Data</th>
+                            <th scope="col">Veprimet</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -60,6 +85,16 @@ class RequestsPage extends AdminPage
                             <td><?= RepairRequest::URGENCIES[$request['urgency']] ?></td>
                             <td><?= RepairRequest::STATUSES[$request['status']] ?></td>
                             <td><?= date('d.m.Y', strtotime($request['created_at'])) ?></td>
+                            <td>
+                                <div class="row-actions">
+                                    <a href="kerkesa.php?id=<?= $request['id'] ?>" aria-label="Ndrysho: <?= $phone ?>">Ndrysho</a>
+                                    <form method="post" data-confirm="Ta fshij kërkesën për <?= $phone ?>?">
+                                        <?= $this->tokenField() ?>
+                                        <input type="hidden" name="delete_id" value="<?= $request['id'] ?>">
+                                        <button type="submit" class="delete-button" aria-label="Fshi: <?= $phone ?>">Fshi</button>
+                                    </form>
+                                </div>
+                            </td>
                         </tr>
         <?php
     }

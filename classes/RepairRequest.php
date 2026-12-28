@@ -33,6 +33,14 @@ class RepairRequest
         )->fetchAll();
     }
 
+    public function find(int $id): ?array
+    {
+        $query = $this->database->prepare('SELECT * FROM repair_requests WHERE id = ?');
+        $query->execute([$id]);
+
+        return $query->fetch() ?: null;
+    }
+
     public function create(array $request): void
     {
         $query = $this->database->prepare(
@@ -42,6 +50,23 @@ class RepairRequest
                 (:user_id, :service_id, :brand, :model, :description, :urgency, :status)'
         );
         $query->execute($request);
+    }
+
+    public function update(int $id, array $request): void
+    {
+        $query = $this->database->prepare(
+            'UPDATE repair_requests
+             SET user_id = :user_id, service_id = :service_id, brand = :brand, model = :model,
+                 description = :description, urgency = :urgency, status = :status
+             WHERE id = :id'
+        );
+        $query->execute($request + ['id' => $id]);
+    }
+
+    public function delete(int $id): void
+    {
+        $query = $this->database->prepare('DELETE FROM repair_requests WHERE id = ?');
+        $query->execute([$id]);
     }
 
     // Per listat e formularit: ID-ja dhe teksti qe shfaqet.

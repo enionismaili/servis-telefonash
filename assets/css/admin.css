@@ -32,6 +32,22 @@
     overflow-wrap: anywhere;
 }
 
+.row-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.delete-button {
+    padding: 0;
+    border: 0;
+    color: #a12622;
+    background: none;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
 .field-error {
     margin: -4px 0 0;
     color: #a12622;
