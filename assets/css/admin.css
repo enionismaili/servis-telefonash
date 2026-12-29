@@ -56,9 +56,3 @@
     text-decoration: underline;
     cursor: pointer;
 }
-
-.field-error {
-    margin: -4px 0 0;
-    color: #a12622;
-    font-size: 0.875rem;
-}

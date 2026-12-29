@@ -49,6 +49,21 @@ abstract class Page
         exit;
     }
 
+    // Nese databaza nuk punon, ne vend te permbajtjes shfaqet nje mesazh.
+    protected function showSafely(callable $part): void
+    {
+        ob_start();
+
+        try {
+            $part();
+            ob_end_flush();
+        } catch (RuntimeException $exception) {
+            ob_end_clean();
+            error_log($exception->getMessage());
+            echo '<p class="note" role="alert">Të dhënat nuk mund të lexohen për momentin.</p>';
+        }
+    }
+
     // Teksti nga perdoruesi nuk guxon te lexohet si HTML.
     protected function escape(?string $text): string
     {

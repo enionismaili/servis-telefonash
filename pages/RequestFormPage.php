@@ -3,6 +3,8 @@
 // I njejti formular perdoret per kerkese te re dhe per ndryshim.
 class RequestFormPage extends AdminFormPage
 {
+    use RequestFields;
+
     protected string $title = 'Kërkesë e re';
 
     private ?int $id = null;
@@ -71,16 +73,11 @@ class RequestFormPage extends AdminFormPage
 
     private function check(Photo $photo): array
     {
-        $requests = $this->requests();
         $validator = new Validator($_POST);
 
         $this->values = [
-            'user_id' => $validator->choice('user_id', $this->keys($requests->clients())),
-            'service_id' => $validator->choice('service_id', ['', ...$this->keys($requests->services())]),
-            'brand' => $validator->text('brand', 'Marka', 60),
-            'model' => $validator->text('model', 'Modeli', 80),
-            'description' => $validator->text('description', 'Përshkrimi', 1000),
-            'urgency' => $validator->choice('urgency', array_keys(RepairRequest::URGENCIES)),
+            'user_id' => $validator->choice('user_id', $this->keys($this->requests()->clients())),
+            ...$this->checkRequest($validator),
             'status' => $validator->choice('status', array_keys(RepairRequest::STATUSES)),
             'photo' => $this->values['photo'],
         ];
@@ -104,17 +101,6 @@ class RequestFormPage extends AdminFormPage
         });
     }
 
-    private function requests(): RepairRequest
-    {
-        return new RepairRequest(Database::connect());
-    }
-
-    // Validatori krahason tekst, kurse ID-te vijne si numra.
-    private function keys(array $options): array
-    {
-        return array_map('strval', array_keys($options));
-    }
-
     protected function content(): void
     {
         ?>
@@ -128,37 +114,15 @@ class RequestFormPage extends AdminFormPage
 
     private function form(): void
     {
-        $requests = $this->requests();
         ?>
             <form class="account-form" method="post" enctype="multipart/form-data">
                 <?= $this->tokenField() ?>
                 <?php $this->error('form'); ?>
 
                 <label for="user_id">Klienti</label>
-                <?php $this->select('user_id', ['' => 'Zgjidh klientin'] + $requests->clients(), true); ?>
+                <?php $this->select('user_id', ['' => 'Zgjidh klientin'] + $this->requests()->clients(), true); ?>
 
-                <label for="service_id">Shërbimi</label>
-                <?php $this->select('service_id', ['' => 'Pa shërbim'] + $requests->services()); ?>
-
-                <label for="brand">Marka e telefonit</label>
-                <input id="brand" name="brand" maxlength="60" value="<?= $this->escape($this->values['brand']) ?>" required>
-                <?php $this->error('brand'); ?>
-
-                <label for="model">Modeli</label>
-                <input id="model" name="model" maxlength="80" value="<?= $this->escape($this->values['model']) ?>" required>
-                <?php $this->error('model'); ?>
-
-                <label for="description">Përshkrimi i problemit</label>
-                <textarea id="description" name="description" rows="5" maxlength="1000" required><?= $this->escape($this->values['description']) ?></textarea>
-                <?php $this->error('description'); ?>
-
-                <fieldset class="choice-group">
-                    <legend>Urgjenca</legend>
-<?php foreach (RepairRequest::URGENCIES as $value => $label): ?>
-                    <label><input type="radio" name="urgency" value="<?= $value ?>"<?= $this->values['urgency'] === $value ? ' checked' : '' ?>> <?= $label ?></label>
-<?php endforeach; ?>
-                </fieldset>
-                <?php $this->error('urgency'); ?>
+                <?php $this->requestFields('Pa shërbim'); ?>
 
                 <label for="status">Statusi</label>
                 <?php $this->select('status', RepairRequest::STATUSES, true); ?>

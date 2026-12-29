@@ -444,6 +444,12 @@
     font-size: 0.875rem;
 }
 
+.field-error {
+    margin: -4px 0 0;
+    color: #a12622;
+    font-size: 0.875rem;
+}
+
 .customer-page .site-footer {
     border-color: var(--line);
 }
