@@ -52,8 +52,18 @@ class RequestsPage extends AdminPage
             return;
         }
         ?>
+            <div class="list-tools" hidden>
+                <label for="status-filter">Statusi</label>
+                <select id="status-filter" aria-controls="requests">
+                    <option value="">Të gjitha</option>
+<?php foreach (RepairRequest::STATUSES as $value => $label): ?>
+                    <option value="<?= $value ?>"><?= $label ?></option>
+<?php endforeach; ?>
+                </select>
+                <p role="status" id="filter-results"></p>
+            </div>
             <div class="table-wrapper" role="region" aria-label="Tabela e kërkesave" tabindex="0">
-                <table>
+                <table id="requests">
                     <thead>
                         <tr>
                             <th scope="col">Foto</th>
@@ -80,7 +90,7 @@ class RequestsPage extends AdminPage
     {
         $name = $request['brand'] . ' ' . $request['model'];
         ?>
-                        <tr>
+                        <tr data-status="<?= $request['status'] ?>">
                             <td><?= $this->thumbnail($request['photo'], $name) ?></td>
                             <th scope="row"><?= $this->escape($name) ?><p class="request-text"><?= $this->escape($request['description']) ?></p></th>
                             <td><?= $this->escape($request['client']) ?></td>
