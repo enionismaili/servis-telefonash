@@ -33,3 +33,29 @@ if (statusFilter) {
     statusFilter.addEventListener('change', filterRequests);
     filterRequests();
 }
+
+// Data ruhet si 2026-12-29 17:30:00, prandaj mund te krahasohet si tekst.
+const dateSort = document.getElementById('date-sort');
+
+if (dateSort) {
+    const body = document.querySelector('#requests tbody');
+
+    function compareRequests(first, second) {
+        // Kur koha eshte e njejte, vendos ID-ja.
+        return first.dataset.created.localeCompare(second.dataset.created)
+            || first.dataset.id - second.dataset.id;
+    }
+
+    function sortRequests() {
+        const rows = [...body.rows].sort(compareRequests);
+
+        if (dateSort.value === 'newest') {
+            rows.reverse();
+        }
+
+        body.append(...rows);
+    }
+
+    dateSort.addEventListener('change', sortRequests);
+    sortRequests();
+}

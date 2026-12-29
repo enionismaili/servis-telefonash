@@ -60,6 +60,11 @@ class RequestsPage extends AdminPage
                     <option value="<?= $value ?>"><?= $label ?></option>
 <?php endforeach; ?>
                 </select>
+                <label for="date-sort">Renditja</label>
+                <select id="date-sort" aria-controls="requests">
+                    <option value="newest">Më të rejat</option>
+                    <option value="oldest">Më të vjetrat</option>
+                </select>
                 <p role="status" id="filter-results"></p>
             </div>
             <div class="table-wrapper" role="region" aria-label="Tabela e kërkesave" tabindex="0">
@@ -90,7 +95,7 @@ class RequestsPage extends AdminPage
     {
         $name = $request['brand'] . ' ' . $request['model'];
         ?>
-                        <tr data-status="<?= $request['status'] ?>">
+                        <tr data-status="<?= $request['status'] ?>" data-created="<?= $request['created_at'] ?>" data-id="<?= $request['id'] ?>">
                             <td><?= $this->thumbnail($request['photo'], $name) ?></td>
                             <th scope="row"><?= $this->escape($name) ?><p class="request-text"><?= $this->escape($request['description']) ?></p></th>
                             <td><?= $this->escape($request['client']) ?></td>
