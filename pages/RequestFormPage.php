@@ -1,13 +1,12 @@
 <?php
 
 // I njejti formular perdoret per kerkese te re dhe per ndryshim.
-class RequestFormPage extends AdminPage
+class RequestFormPage extends AdminFormPage
 {
     protected string $title = 'Kërkesë e re';
 
     private ?int $id = null;
-    private array $errors = [];
-    private array $values = [
+    protected array $values = [
         'user_id' => '',
         'service_id' => '',
         'brand' => '',
@@ -188,24 +187,5 @@ class RequestFormPage extends AdminPage
                 <button type="submit" class="button">Ruaj</button>
             </form>
         <?php
-    }
-
-    private function select(string $field, array $options, bool $required = false): void
-    {
-        ?>
-                <select id="<?= $field ?>" name="<?= $field ?>"<?= $required ? ' required' : '' ?>>
-<?php foreach ($options as $value => $label): ?>
-                    <option value="<?= $value ?>"<?= (string) $this->values[$field] === (string) $value ? ' selected' : '' ?>><?= $this->escape($label) ?></option>
-<?php endforeach; ?>
-                </select>
-        <?php
-        $this->error($field);
-    }
-
-    private function error(string $field): void
-    {
-        if (isset($this->errors[$field])) {
-            echo '<p class="field-error" role="alert">' . $this->escape($this->errors[$field]) . '</p>';
-        }
     }
 }

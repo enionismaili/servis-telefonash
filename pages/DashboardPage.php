@@ -15,7 +15,10 @@ class DashboardPage extends AdminPage
         <section class="section" aria-labelledby="summary-title">
             <h2 id="summary-title">Gjendja e servisit</h2>
             <?php $this->showSafely(fn() => $this->summary()); ?>
-            <a class="button" href="kerkesat.php">Menaxho kërkesat</a>
+            <div class="row-actions">
+                <a class="button" href="kerkesat.php">Menaxho kërkesat</a>
+                <a class="button" href="sherbimet.php">Menaxho shërbimet</a>
+            </div>
         </section>
         <?php
     }

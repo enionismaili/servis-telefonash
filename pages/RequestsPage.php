@@ -95,14 +95,7 @@ class RequestsPage extends AdminPage
                             <td><?= RepairRequest::STATUSES[$request['status']] ?></td>
                             <td><?= date('d.m.Y', strtotime($request['created_at'])) ?></td>
                             <td>
-                                <div class="row-actions">
-                                    <a href="kerkesa.php?id=<?= $request['id'] ?>" aria-label="Ndrysho: <?= $phone ?>">Ndrysho</a>
-                                    <form method="post" data-confirm="Ta fshij kërkesën për <?= $phone ?>?">
-                                        <?= $this->tokenField() ?>
-                                        <input type="hidden" name="delete_id" value="<?= $request['id'] ?>">
-                                        <button type="submit" class="delete-button" aria-label="Fshi: <?= $phone ?>">Fshi</button>
-                                    </form>
-                                </div>
+                                <?php $this->rowActions('kerkesa.php', $request['id'], $request['brand'] . ' ' . $request['model']); ?>
                             </td>
                         </tr>
         <?php
