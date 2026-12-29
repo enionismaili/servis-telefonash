@@ -8,6 +8,7 @@ class ServiceFormPage extends AdminFormPage
         'name' => '',
         'description' => '',
         'price' => '',
+        'photo' => null,
     ];
 
     private ?int $id = null;
@@ -45,14 +46,15 @@ class ServiceFormPage extends AdminFormPage
 
     protected function submit(): void
     {
-        $this->errors = $this->check();
+        $photo = new Photo('photo');
+        $this->errors = $this->check($photo);
 
         if ($this->errors !== []) {
             return;
         }
 
         try {
-            $this->save();
+            $this->save($photo);
         } catch (RuntimeException $exception) {
             error_log($exception->getMessage());
             $this->errors['form'] = 'Shërbimi nuk u ruajt. Provo përsëri.';
@@ -63,7 +65,7 @@ class ServiceFormPage extends AdminFormPage
         $this->redirect('sherbimet.php');
     }
 
-    private function check(): array
+    private function check(Photo $photo): array
     {
         $validator = new Validator($_POST);
 
@@ -71,18 +73,23 @@ class ServiceFormPage extends AdminFormPage
             'name' => $validator->text('name', 'Emri', 100),
             'description' => $validator->text('description', 'Përshkrimi', 500),
             'price' => $validator->price('price'),
+            'photo' => $this->values['photo'],
         ];
+
+        $this->checkPhoto($photo, $validator);
 
         return $validator->errors();
     }
 
-    private function save(): void
+    private function save(Photo $photo): void
     {
-        if ($this->id === null) {
-            $this->services()->create($this->values);
-        } else {
-            $this->services()->update($this->id, $this->values);
-        }
+        $this->saveWithPhoto($photo, $this->values, function (array $service): void {
+            if ($this->id === null) {
+                $this->services()->create($service);
+            } else {
+                $this->services()->update($this->id, $service);
+            }
+        });
     }
 
     private function services(): Service
@@ -96,7 +103,7 @@ class ServiceFormPage extends AdminFormPage
         <section class="account-panel">
             <h1><?= $this->title ?></h1>
 
-            <form class="account-form" method="post">
+            <form class="account-form" method="post" enctype="multipart/form-data">
                 <?= $this->tokenField() ?>
                 <?php $this->error('form'); ?>
 
@@ -111,6 +118,8 @@ class ServiceFormPage extends AdminFormPage
                 <label for="price">Çmimi në euro</label>
                 <input id="price" name="price" inputmode="decimal" maxlength="9" placeholder="P.sh. 15,50" value="<?= $this->escape(str_replace('.', ',', $this->values['price'])) ?>" required>
                 <?php $this->error('price'); ?>
+
+                <?php $this->photoField('Fotoja e shërbimit'); ?>
 
                 <button type="submit" class="button">Ruaj</button>
             </form>

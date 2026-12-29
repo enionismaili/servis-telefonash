@@ -78,24 +78,18 @@ class RequestsPage extends AdminPage
 
     private function row(array $request): void
     {
-        $phone = $this->escape($request['brand'] . ' ' . $request['model']);
+        $name = $request['brand'] . ' ' . $request['model'];
         ?>
                         <tr>
-                            <td>
-<?php if ($request['photo'] !== null): ?>
-                                <img class="thumbnail" src="../uploads/<?= $this->escape($request['photo']) ?>" alt="<?= $phone ?>">
-<?php else: ?>
-                                –
-<?php endif; ?>
-                            </td>
-                            <th scope="row"><?= $phone ?><p class="request-text"><?= $this->escape($request['description']) ?></p></th>
+                            <td><?= $this->thumbnail($request['photo'], $name) ?></td>
+                            <th scope="row"><?= $this->escape($name) ?><p class="request-text"><?= $this->escape($request['description']) ?></p></th>
                             <td><?= $this->escape($request['client']) ?></td>
                             <td><?= $this->escape($request['service'] ?? 'Pa shërbim') ?></td>
                             <td><?= RepairRequest::URGENCIES[$request['urgency']] ?></td>
                             <td><?= RepairRequest::STATUSES[$request['status']] ?></td>
                             <td><?= date('d.m.Y', strtotime($request['created_at'])) ?></td>
                             <td>
-                                <?php $this->rowActions('kerkesa.php', $request['id'], $request['brand'] . ' ' . $request['model']); ?>
+                                <?php $this->rowActions('kerkesa.php', $request['id'], $name); ?>
                             </td>
                         </tr>
         <?php

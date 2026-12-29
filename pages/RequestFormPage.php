@@ -85,36 +85,23 @@ class RequestFormPage extends AdminFormPage
             'photo' => $this->values['photo'],
         ];
 
-        if ($photo->isChosen() && $photo->error() !== '') {
-            $validator->addError('photo', $photo->error());
-        }
+        $this->checkPhoto($photo, $validator);
 
         return $validator->errors();
     }
 
     private function save(Photo $photo): void
     {
-        $oldPhoto = $this->values['photo'];
-        $newPhoto = $photo->isChosen() ? $photo->save() : null;
         $request = $this->values;
-        $request['photo'] = $newPhoto ?? $oldPhoto;
         $request['service_id'] = $request['service_id'] === '' ? null : $request['service_id'];
 
-        try {
+        $this->saveWithPhoto($photo, $request, function (array $request): void {
             if ($this->id === null) {
                 $this->requests()->create($request);
             } else {
                 $this->requests()->update($this->id, $request);
             }
-        } catch (PDOException $exception) {
-            // Pa kerkesen, fotoja e re do te mbetej pa perdorim.
-            Photo::delete($newPhoto);
-            throw $exception;
-        }
-
-        if ($newPhoto !== null) {
-            Photo::delete($oldPhoto);
-        }
+        });
     }
 
     private function requests(): RepairRequest
@@ -176,13 +163,7 @@ class RequestFormPage extends AdminFormPage
                 <label for="status">Statusi</label>
                 <?php $this->select('status', RepairRequest::STATUSES, true); ?>
 
-                <label for="photo">Fotoja e telefonit</label>
-<?php if ($this->values['photo'] !== null): ?>
-                <img class="thumbnail" src="../uploads/<?= $this->escape($this->values['photo']) ?>" alt="Fotoja e tanishme e telefonit">
-<?php endif; ?>
-                <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-hint">
-                <p id="photo-hint" class="field-hint">Opsionale. JPG, PNG ose WebP, deri në 2 MB.</p>
-                <?php $this->error('photo'); ?>
+                <?php $this->photoField('Fotoja e telefonit'); ?>
 
                 <button type="submit" class="button">Ruaj</button>
             </form>

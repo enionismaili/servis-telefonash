@@ -28,6 +28,15 @@ abstract class AdminPage extends Page
         }
     }
 
+    protected function thumbnail(?string $photo, string $name): string
+    {
+        if ($photo === null) {
+            return '–';
+        }
+
+        return '<img class="thumbnail" src="../uploads/' . $this->escape($photo) . '" alt="' . $this->escape($name) . '">';
+    }
+
     protected function rowActions(string $formFile, int $id, string $name): void
     {
         $name = $this->escape($name);

@@ -12,11 +12,13 @@ class ManageServicesPage extends AdminPage
 
         try {
             $services = new Service(Database::connect());
+            $service = $id ? $services->find($id) : null;
 
-            if (!$id || $services->find($id) === null) {
+            if ($service === null) {
                 $this->session->setMessage('Shërbimi nuk u gjet.');
             } else {
                 $services->delete($id);
+                Photo::delete($service['photo']);
                 $this->session->setMessage('Shërbimi u fshi.');
             }
         } catch (RuntimeException $exception) {
@@ -55,6 +57,7 @@ class ManageServicesPage extends AdminPage
                 <table>
                     <thead>
                         <tr>
+                            <th scope="col">Foto</th>
                             <th scope="col">Shërbimi</th>
                             <th scope="col">Përshkrimi</th>
                             <th scope="col">Çmimi nga</th>
@@ -64,6 +67,7 @@ class ManageServicesPage extends AdminPage
                     <tbody>
 <?php foreach ($services as $service): ?>
                         <tr>
+                            <td><?= $this->thumbnail($service['photo'], $service['name']) ?></td>
                             <th scope="row"><?= $this->escape($service['name']) ?></th>
                             <td><?= $this->escape($service['description']) ?></td>
                             <td><?= Service::formatPrice($service['price']) ?></td>

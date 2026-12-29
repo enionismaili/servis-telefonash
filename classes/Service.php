@@ -25,7 +25,8 @@ class Service
     public function create(array $service): void
     {
         $query = $this->database->prepare(
-            'INSERT INTO services (name, description, price) VALUES (:name, :description, :price)'
+            'INSERT INTO services (name, description, price, photo)
+             VALUES (:name, :description, :price, :photo)'
         );
         $query->execute($service);
     }
@@ -33,7 +34,9 @@ class Service
     public function update(int $id, array $service): void
     {
         $query = $this->database->prepare(
-            'UPDATE services SET name = :name, description = :description, price = :price WHERE id = :id'
+            'UPDATE services
+             SET name = :name, description = :description, price = :price, photo = :photo
+             WHERE id = :id'
         );
         $query->execute($service + ['id' => $id]);
     }
