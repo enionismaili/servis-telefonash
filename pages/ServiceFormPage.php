@@ -108,15 +108,15 @@ class ServiceFormPage extends AdminFormPage
                 <?php $this->error('form'); ?>
 
                 <label for="name">Emri i shërbimit</label>
-                <input id="name" name="name" maxlength="100" value="<?= $this->escape($this->values['name']) ?>" required>
+                <input id="name" name="name" data-rule="text" maxlength="100" value="<?= $this->escape($this->values['name']) ?>" required>
                 <?php $this->error('name'); ?>
 
                 <label for="description">Përshkrimi</label>
-                <textarea id="description" name="description" rows="4" maxlength="500" required><?= $this->escape($this->values['description']) ?></textarea>
+                <textarea id="description" name="description" data-rule="text" rows="4" maxlength="500" required><?= $this->escape($this->values['description']) ?></textarea>
                 <?php $this->error('description'); ?>
 
                 <label for="price">Çmimi në euro</label>
-                <input id="price" name="price" inputmode="decimal" maxlength="9" placeholder="P.sh. 15,50" value="<?= $this->escape(str_replace('.', ',', $this->values['price'])) ?>" required>
+                <input id="price" name="price" data-rule="price" inputmode="decimal" maxlength="9" placeholder="P.sh. 15,50" value="<?= $this->escape(str_replace('.', ',', $this->values['price'])) ?>" required>
                 <?php $this->error('price'); ?>
 
                 <?php $this->photoField('Fotoja e shërbimit'); ?>

@@ -9,7 +9,7 @@ trait FormFields
     protected function select(string $field, array $options, bool $required = false): void
     {
         ?>
-                <select id="<?= $field ?>" name="<?= $field ?>"<?= $required ? ' required' : '' ?>>
+                <select id="<?= $field ?>" name="<?= $field ?>"<?= $required ? ' data-rule="choice" required' : '' ?>>
 <?php foreach ($options as $value => $label): ?>
                     <option value="<?= $value ?>"<?= (string) $this->values[$field] === (string) $value ? ' selected' : '' ?>><?= $this->escape($label) ?></option>
 <?php endforeach; ?>
@@ -25,7 +25,7 @@ trait FormFields
 <?php if ($this->values['photo'] !== null): ?>
                 <img class="thumbnail" src="<?= $this->root ?>uploads/<?= $this->escape($this->values['photo']) ?>" alt="Fotoja e tanishme">
 <?php endif; ?>
-                <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-hint">
+                <input type="file" id="photo" name="photo" data-rule="photo" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-hint">
                 <p id="photo-hint" class="field-hint">Opsionale. JPG, PNG ose WebP, deri në 2 MB.</p>
         <?php
         $this->error('photo');
@@ -60,7 +60,7 @@ trait FormFields
     protected function error(string $field): void
     {
         if (isset($this->errors[$field])) {
-            echo '<p class="field-error" role="alert">' . $this->escape($this->errors[$field]) . '</p>';
+            echo '<p id="' . $field . '-error" class="field-error" role="alert">' . $this->escape($this->errors[$field]) . '</p>';
         }
     }
 }

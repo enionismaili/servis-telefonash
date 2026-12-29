@@ -32,15 +32,15 @@ trait RequestFields
                 <?php $this->select('service_id', ['' => $noService] + $this->requests()->services()); ?>
 
                 <label for="brand">Marka e telefonit</label>
-                <input id="brand" name="brand" maxlength="60" value="<?= $this->escape($this->values['brand']) ?>" required>
+                <input id="brand" name="brand" data-rule="text" maxlength="60" value="<?= $this->escape($this->values['brand']) ?>" required>
                 <?php $this->error('brand'); ?>
 
                 <label for="model">Modeli</label>
-                <input id="model" name="model" maxlength="80" value="<?= $this->escape($this->values['model']) ?>" required>
+                <input id="model" name="model" data-rule="text" maxlength="80" value="<?= $this->escape($this->values['model']) ?>" required>
                 <?php $this->error('model'); ?>
 
                 <label for="description">Përshkrimi i problemit</label>
-                <textarea id="description" name="description" rows="5" maxlength="1000" aria-describedby="description-limit" required><?= $this->escape($this->values['description']) ?></textarea>
+                <textarea id="description" name="description" data-rule="text" rows="5" maxlength="1000" aria-describedby="description-limit" required><?= $this->escape($this->values['description']) ?></textarea>
                 <p id="description-limit" class="field-hint">Deri në 1000 shenja.</p>
                 <?php $this->error('description'); ?>
 
