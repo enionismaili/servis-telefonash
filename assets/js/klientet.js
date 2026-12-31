@@ -42,10 +42,13 @@ if (descriptionField) {
 const togglePassword = document.getElementById('toggle-password');
 
 if (togglePassword) {
-    const pass = document.getElementById('password');
+    const passwords = togglePassword.getAttribute('aria-controls').split(' ').map((id) => document.getElementById(id));
     togglePassword.addEventListener('click', () => {
-        pass.type = pass.type === 'password' ? 'text' : 'password';
-        togglePassword.textContent = pass.type === 'password' ? 'Shfaq fjalëkalimin' : 'Fshih fjalëkalimin';
+        const visible = passwords[0].type === 'password';
+        passwords.forEach((field) => {
+            field.type = visible ? 'text' : 'password';
+        });
+        togglePassword.textContent = visible ? 'Fshih fjalëkalimin' : 'Shfaq fjalëkalimin';
     });
 }
 

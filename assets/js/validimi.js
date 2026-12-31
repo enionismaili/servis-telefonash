@@ -1,5 +1,10 @@
 // Fusha e tregon rregullin me data-rule. Te njejtat kontrolle perseriten ne server.
 const rules = {
+    name: { regex: /^\p{L}[\p{L}\p{M} .'’-]{1,99}$/u, message: 'Emri duhet të ketë 2 deri në 100 shkronja, pa numra.' },
+    email: { regex: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/u, message: 'Shkruaj një email të vlefshëm.' },
+    password: { regex: /^(?=.*\p{L})(?=.*[0-9]).{8,}$/u, message: 'Fjalëkalimi duhet të ketë të paktën 8 shenja, me shkronja dhe numra.' },
+    confirmation: { regex: /.+/, message: 'Përsërit fjalëkalimin.' },
+    accepted: { regex: /\S/, message: 'Duhet t’i pranosh kushtet.' },
     text: { regex: /\S/, message: 'Plotëso fushën.' },
     price: { regex: /^\d{1,6}([.,]\d{1,2})?$/, message: 'Shkruaj një çmim si 15 ose 15,50.' },
     choice: { regex: /^\S+$/, message: 'Zgjidh një nga opsionet e listës.' },
@@ -10,8 +15,25 @@ const maxPhotoSize = 2 * 1024 * 1024;
 function findError(field) {
     const rule = rules[field.dataset.rule];
 
-    if (!rule.regex.test(field.value.trim())) {
+    const value = field.dataset.rule === 'password' ? field.value : field.value.trim();
+    if (field.dataset.rule === 'accepted') {
+        return field.checked ? '' : rule.message;
+    }
+
+    if (field.dataset.rule === 'confirmation') {
+        return field.value === field.form.elements.password.value ? '' : 'Fjalëkalimet nuk përputhen.';
+    }
+
+    if (!rule.regex.test(value)) {
         return rule.message;
+    }
+
+    if (field.dataset.rule === 'email' && (field.validity.typeMismatch || value.length > 254)) {
+        return rule.message;
+    }
+
+    if (field.dataset.rule === 'password' && (new TextEncoder().encode(value).length > 72 || value.includes('\0'))) {
+        return 'Fjalëkalimi mund të ketë deri në 72 bajte.';
     }
 
     if (field.type === 'file' && field.files.length > 0 && field.files[0].size > maxPhotoSize) {
