@@ -1,0 +1,43 @@
+.service-search:not([hidden]),
+.price-pages:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+    max-width: none;
+}
+
+.service-search > div:first-child {
+    flex: 1 1 235px;
+}
+
+.service-search select {
+    display: block;
+    margin: 6px 0;
+    padding: 10px 12px;
+    background: #fff;
+    color: inherit;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    font: inherit;
+}
+
+#service-results {
+    flex-basis: 100%;
+    margin: 0;
+}
+
+#service-prices img {
+    object-fit: cover;
+    vertical-align: middle;
+    border-radius: 8px;
+}
+
+.price-pages {
+    margin: 12px 0 20px;
+}
+
+.price-pages .button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}

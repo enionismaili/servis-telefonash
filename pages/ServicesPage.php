@@ -3,6 +3,7 @@
 class ServicesPage extends Page
 {
     protected string $title = 'Shërbimet';
+    protected array $styles = ['style.css', 'klientet.css', 'cmimorja.css'];
 
     protected function content(): void
     {
@@ -27,8 +28,27 @@ class ServicesPage extends Page
         }
         ?>
         <div class="service-search" hidden>
-            <label for="service-search">Kërko shërbim</label>
-            <input id="service-search" type="search" placeholder="P.sh. ekran ose bateri" aria-controls="service-prices">
+            <div>
+                <label for="service-search">Kërko shërbim</label>
+                <input id="service-search" type="search" placeholder="P.sh. ekran ose bateri" aria-controls="service-prices">
+            </div>
+            <div>
+                <label for="price-order">Rendit sipas</label>
+                <select id="price-order" aria-controls="service-prices">
+                    <option value="name">Emrit A–Z</option>
+                    <option value="asc">Çmimit në rritje</option>
+                    <option value="desc">Çmimit në zbritje</option>
+                </select>
+            </div>
+            <div>
+                <label for="page-size">Rreshta për faqe</label>
+                <select id="page-size" aria-controls="service-prices">
+                    <option>2</option>
+                    <option selected>5</option>
+                    <option>10</option>
+                    <option>20</option>
+                </select>
+            </div>
             <p role="status" id="service-results"></p>
         </div>
         <div class="table-wrapper" role="region" aria-label="Çmimorja e shërbimeve" tabindex="0">
@@ -56,6 +76,11 @@ class ServicesPage extends Page
 <?php endforeach; ?>
                 </tbody>
             </table>
+        </div>
+        <div class="price-pages" hidden>
+            <button type="button" class="button button-outline" id="previous-page" aria-controls="service-prices">Faqja e kaluar</button>
+            <span id="price-page" aria-live="polite"></span>
+            <button type="button" class="button button-outline" id="next-page" aria-controls="service-prices">Faqja tjetër</button>
         </div>
         <?php
     }

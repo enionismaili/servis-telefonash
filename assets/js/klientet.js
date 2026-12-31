@@ -1,30 +1,72 @@
 const searchField = document.getElementById('service-search');
 
 if (searchField) {
-    const rows = document.querySelectorAll('#service-prices tbody tr');
+    const body = document.querySelector('#service-prices tbody');
+    const rows = [...body.rows];
     const results = document.getElementById('service-results');
+    const order = document.getElementById('price-order');
+    const size = document.getElementById('page-size');
+    const previous = document.getElementById('previous-page');
+    const next = document.getElementById('next-page');
+    const pageLabel = document.getElementById('price-page');
     const normalize = (value) => value.toLocaleLowerCase('sq').normalize('NFD').replace(/\p{M}/gu, '');
+    let page = 1;
 
-    function filterServices() {
+    function sortServices() {
+        const direction = order.value === 'desc' ? -1 : 1;
+        rows.sort((first, second) => {
+            if (order.value !== 'name') {
+                const difference = Number(first.dataset.price) - Number(second.dataset.price);
+                if (difference !== 0) {
+                    return difference * direction;
+                }
+            }
+
+            return first.cells[0].textContent.trim().localeCompare(second.cells[0].textContent.trim(), 'sq');
+        });
+        body.append(...rows);
+        resetPage();
+    }
+
+    function renderPage() {
         const query = normalize(searchField.value.trim());
-        let count = 0;
-        for (const row of rows) {
-            row.hidden = !normalize(row.textContent).includes(query);
-            count += Number(!row.hidden);
-        }
+        const matches = rows.filter((row) => normalize(row.textContent).includes(query));
+        const perPage = Number(size.value);
+        const total = Math.ceil(matches.length / perPage);
+        const start = (page - 1) * perPage;
 
-        if (query === '') {
-            results.textContent = '';
-        } else if (count === 0) {
+        rows.forEach((row) => { row.hidden = true; });
+        matches.slice(start, start + perPage).forEach((row) => { row.hidden = false; });
+
+        previous.disabled = page === 1;
+        next.disabled = page >= total;
+        previous.closest('.price-pages').hidden = total <= 1;
+        pageLabel.textContent = `Faqja ${page} nga ${total}`;
+        if (matches.length === 0) {
             results.textContent = 'Nuk u gjet asnjë shërbim.';
         } else {
-            results.textContent = count === 1 ? 'U gjet 1 shërbim.' : `U gjetën ${count} shërbime.`;
+            results.textContent = `Po shfaqen ${start + 1}–${Math.min(start + perPage, matches.length)} nga ${matches.length}.`;
         }
     }
 
+    function resetPage() {
+        page = 1;
+        renderPage();
+    }
+
     searchField.closest('.service-search').hidden = false;
-    searchField.addEventListener('input', filterServices);
-    filterServices();
+    searchField.addEventListener('input', resetPage);
+    size.addEventListener('change', resetPage);
+    order.addEventListener('change', sortServices);
+    previous.addEventListener('click', () => {
+        page--;
+        renderPage();
+    });
+    next.addEventListener('click', () => {
+        page++;
+        renderPage();
+    });
+    sortServices();
 }
 
 const descriptionField = document.getElementById('description');
