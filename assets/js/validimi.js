@@ -15,6 +15,10 @@ const maxPhotoSize = 2 * 1024 * 1024;
 function findError(field) {
     const rule = rules[field.dataset.rule];
 
+    if (field.dataset.rule === 'password' && !field.required && field.value === '') {
+        return '';
+    }
+
     const value = field.dataset.rule === 'password' ? field.value : field.value.trim();
     if (field.dataset.rule === 'accepted') {
         return field.checked ? '' : rule.message;

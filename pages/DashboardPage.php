@@ -18,6 +18,7 @@ class DashboardPage extends AdminPage
             <div class="row-actions">
                 <a class="button" href="kerkesat.php">Menaxho kërkesat</a>
                 <a class="button" href="sherbimet.php">Menaxho shërbimet</a>
+                <a class="button" href="perdoruesit.php">Menaxho përdoruesit</a>
             </div>
         </section>
         <?php
