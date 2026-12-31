@@ -80,6 +80,8 @@ abstract class Page
         $links = [
             'index.php' => 'Ballina',
             'sherbimet.php' => 'Shërbimet',
+            'kontakti.php' => 'Kontakti',
+            'rreth-nesh.php' => 'Rreth nesh',
             'kerkesa.php' => 'Kërko riparim',
         ];
 
