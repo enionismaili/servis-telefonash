@@ -2,11 +2,13 @@
 
 class ContactPage extends Page
 {
+    private const EMAIL = 'info@servis-telefonash.example';
+    private const PHONE = '+383 44 000 000';
+
     protected string $title = 'Kontakti';
 
     protected function content(): void
     {
-        $email = filter_var(getenv('SERVIS_EMAIL'), FILTER_VALIDATE_EMAIL);
         ?>
         <section class="page-intro">
             <h1>Kontakti</h1>
@@ -26,12 +28,11 @@ class ContactPage extends Page
                 </li>
             </ol>
         </section>
-<?php if ($email): ?>
         <section class="section">
             <h2>Pyetje të tjera</h2>
-            <p>Na shkruaj në <a href="mailto:<?= $this->escape($email) ?>"><?= $this->escape($email) ?></a>.</p>
+            <p>Emaili: <a href="mailto:<?= self::EMAIL ?>"><?= self::EMAIL ?></a></p>
+            <p>Telefoni: <a href="tel:<?= str_replace(' ', '', self::PHONE) ?>"><?= self::PHONE ?></a></p>
         </section>
-<?php endif; ?>
         <?php
     }
 }
