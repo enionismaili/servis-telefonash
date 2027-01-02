@@ -20,7 +20,7 @@ class RepairPage extends FormPage
         parent::__construct();
 
         if (!$this->session->isLoggedIn()) {
-            $this->session->setMessage('Hyr në llogari për të kërkuar riparim.');
+            $this->session->setError('Hyr në llogari për të kërkuar riparim.');
             $this->redirect('hyrja.php');
         }
     }

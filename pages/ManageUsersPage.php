@@ -9,17 +9,22 @@ class ManageUsersPage extends AdminPage
     {
         $id = filter_var($_POST['delete_id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
         if (!$id || $id === $this->session->userId()) {
-            $this->session->setMessage($id ? 'Nuk mund ta fshish llogarinë tënde.' : 'Përdoruesi nuk u gjet.');
+            $this->session->setError($id ? 'Nuk mund ta fshish llogarinë tënde.' : 'Përdoruesi nuk u gjet.');
             $this->redirect('perdoruesit.php');
         }
 
         try {
             $users = new User(Database::connect());
             $deleted = $users->delete($id, $this->session->userId());
-            $this->session->setMessage($deleted ? 'Përdoruesi u fshi.' : 'Përdoruesi nuk u gjet.');
+
+            if ($deleted) {
+                $this->session->setMessage('Përdoruesi u fshi.');
+            } else {
+                $this->session->setError('Përdoruesi nuk u gjet.');
+            }
         } catch (RuntimeException $exception) {
             error_log($exception->getMessage());
-            $this->session->setMessage('Përdoruesi nuk u fshi. Provo përsëri.');
+            $this->session->setError('Përdoruesi nuk u fshi. Provo përsëri.');
         }
 
         $this->redirect('perdoruesit.php');

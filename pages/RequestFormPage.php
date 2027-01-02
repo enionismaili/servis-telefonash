@@ -37,12 +37,12 @@ class RequestFormPage extends AdminFormPage
             $request = $id ? $this->requests()->find($id) : null;
         } catch (RuntimeException $exception) {
             error_log($exception->getMessage());
-            $this->session->setMessage('Kërkesa nuk mund të hapet për momentin.');
+            $this->session->setError('Kërkesa nuk mund të hapet për momentin.');
             $this->redirect('kerkesat.php');
         }
 
         if ($request === null) {
-            $this->session->setMessage('Kërkesa nuk u gjet.');
+            $this->session->setError('Kërkesa nuk u gjet.');
             $this->redirect('kerkesat.php');
         }
 

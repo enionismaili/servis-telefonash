@@ -338,6 +338,28 @@
     font-size: clamp(2.15rem, 5vw, 3.65rem);
 }
 
+.message {
+    margin: 24px 0 0;
+    padding: 12px 16px;
+    border: 1px solid;
+    border-radius: 9px;
+    font-weight: 600;
+    background: #fff;
+}
+
+.message-success {
+    color: var(--forest);
+}
+
+.message-error {
+    color: #a12622;
+}
+
+.account-form .message {
+    align-self: stretch;
+    margin-top: 0;
+}
+
 .customer-page .note {
     color: var(--muted);
 }

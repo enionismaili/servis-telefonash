@@ -8,7 +8,7 @@ class ProfilePage extends Page
     {
         parent::__construct();
         if (!$this->session->isLoggedIn()) {
-            $this->session->setMessage('Hyr në llogari për të parë kërkesat e tua.');
+            $this->session->setError('Hyr në llogari për të parë kërkesat e tua.');
             $this->redirect('hyrja.php');
         }
     }

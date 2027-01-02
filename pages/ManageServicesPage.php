@@ -15,7 +15,7 @@ class ManageServicesPage extends AdminPage
             $service = $id ? $services->find($id) : null;
 
             if ($service === null) {
-                $this->session->setMessage('Shërbimi nuk u gjet.');
+                $this->session->setError('Shërbimi nuk u gjet.');
             } else {
                 $services->delete($id);
                 Photo::delete($service['photo']);
@@ -23,7 +23,7 @@ class ManageServicesPage extends AdminPage
             }
         } catch (RuntimeException $exception) {
             error_log($exception->getMessage());
-            $this->session->setMessage('Shërbimi nuk u fshi. Provo përsëri.');
+            $this->session->setError('Shërbimi nuk u fshi. Provo përsëri.');
         }
 
         $this->redirect('sherbimet.php');

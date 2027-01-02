@@ -40,12 +40,12 @@ abstract class AdminPage extends Page
     private function allowOnlyAdmin(): void
     {
         if (!$this->session->isLoggedIn()) {
-            $this->session->setMessage('Hyr në llogari për ta hapur panelin.');
+            $this->session->setError('Hyr në llogari për ta hapur panelin.');
             $this->redirect($this->root . 'hyrja.php');
         }
 
         if (!$this->session->isAdmin()) {
-            $this->session->setMessage('Paneli hapet vetëm për administratorin.');
+            $this->session->setError('Paneli hapet vetëm për administratorin.');
             $this->redirect($this->root . 'index.php');
         }
     }

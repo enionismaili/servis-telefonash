@@ -21,12 +21,12 @@ class UserFormPage extends AdminFormPage
             $user = $id ? (new User(Database::connect()))->find($id) : null;
         } catch (RuntimeException $exception) {
             error_log($exception->getMessage());
-            $this->session->setMessage('Llogaria nuk mund të hapet për momentin.');
+            $this->session->setError('Llogaria nuk mund të hapet për momentin.');
             $this->redirect('perdoruesit.php');
         }
 
         if (!$user) {
-            $this->session->setMessage('Përdoruesi nuk u gjet.');
+            $this->session->setError('Përdoruesi nuk u gjet.');
             $this->redirect('perdoruesit.php');
         }
 

@@ -38,7 +38,7 @@ abstract class Page
     private function checkToken(): void
     {
         if (!$this->session->validToken($_POST['form_token'] ?? null)) {
-            $this->session->setMessage('Formulari nuk u dërgua si duhet. Provo përsëri.');
+            $this->session->setError('Formulari nuk u dërgua si duhet. Provo përsëri.');
             $this->redirect($this->currentAddress());
         }
     }
@@ -60,8 +60,15 @@ abstract class Page
         } catch (RuntimeException $exception) {
             ob_end_clean();
             error_log($exception->getMessage());
-            echo '<p class="note" role="alert">Të dhënat nuk mund të lexohen për momentin.</p>';
+            $this->printMessage('Të dhënat nuk mund të lexohen për momentin.', 'error');
         }
+    }
+
+    // Lloji eshte 'success' ose 'error' dhe e cakton ngjyren e kutise.
+    protected function printMessage(string $text, string $type): void
+    {
+        $role = $type === 'error' ? 'alert' : 'status';
+        echo '<p class="message message-' . $type . '" role="' . $role . '">' . $this->escape($text) . '</p>';
     }
 
     // Teksti nga perdoruesi nuk guxon te lexohet si HTML.
@@ -142,10 +149,10 @@ abstract class Page
         </div>
     </header>
     <main id="main-content" class="container">
-<?php if ($message !== ''): ?>
-        <p class="note" role="status"><?= $this->escape($message) ?></p>
-<?php endif; ?>
         <?php
+        if ($message !== null) {
+            $this->printMessage($message['text'], $message['type']);
+        }
     }
 
     private function footer(): void

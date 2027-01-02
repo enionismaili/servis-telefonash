@@ -15,7 +15,7 @@ class RequestsPage extends AdminPage
             $request = $id ? $requests->find($id) : null;
 
             if ($request === null) {
-                $this->session->setMessage('Kërkesa nuk u gjet.');
+                $this->session->setError('Kërkesa nuk u gjet.');
             } else {
                 $requests->delete($id);
                 Photo::delete($request['photo']);
@@ -23,7 +23,7 @@ class RequestsPage extends AdminPage
             }
         } catch (RuntimeException $exception) {
             error_log($exception->getMessage());
-            $this->session->setMessage('Kërkesa nuk u fshi. Provo përsëri.');
+            $this->session->setError('Kërkesa nuk u fshi. Provo përsëri.');
         }
 
         $this->redirect('kerkesat.php');

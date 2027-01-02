@@ -67,15 +67,20 @@ class Session
     // Mesazhi ruhet deri ne faqen tjeter dhe shfaqet vetem nje here.
     public function setMessage(string $text): void
     {
-        $_SESSION['message'] = $text;
+        $_SESSION['notice'] = ['text' => $text, 'type' => 'success'];
     }
 
-    public function takeMessage(): string
+    public function setError(string $text): void
     {
-        $text = $_SESSION['message'] ?? '';
-        unset($_SESSION['message']);
+        $_SESSION['notice'] = ['text' => $text, 'type' => 'error'];
+    }
 
-        return $text;
+    public function takeMessage(): ?array
+    {
+        $message = $_SESSION['notice'] ?? null;
+        unset($_SESSION['notice']);
+
+        return $message;
     }
 
     // Shenja tregon qe formulari eshte derguar nga faqja jone.

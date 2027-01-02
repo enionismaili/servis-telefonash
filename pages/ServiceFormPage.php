@@ -31,12 +31,12 @@ class ServiceFormPage extends AdminFormPage
             $service = $id ? $this->services()->find($id) : null;
         } catch (RuntimeException $exception) {
             error_log($exception->getMessage());
-            $this->session->setMessage('Shërbimi nuk mund të hapet për momentin.');
+            $this->session->setError('Shërbimi nuk mund të hapet për momentin.');
             $this->redirect('sherbimet.php');
         }
 
         if ($service === null) {
-            $this->session->setMessage('Shërbimi nuk u gjet.');
+            $this->session->setError('Shërbimi nuk u gjet.');
             $this->redirect('sherbimet.php');
         }
 

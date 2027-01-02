@@ -59,7 +59,10 @@ trait FormFields
 
     protected function error(string $field): void
     {
-        if (isset($this->errors[$field])) {
+        // Gabimi i gjithe formularit del ne kuti, si mesazhet e faqes.
+        if ($field === 'form' && isset($this->errors['form'])) {
+            $this->printMessage($this->errors['form'], 'error');
+        } elseif (isset($this->errors[$field])) {
             echo '<p id="' . $field . '-error" class="field-error" role="alert">' . $this->escape($this->errors[$field]) . '</p>';
         }
     }
