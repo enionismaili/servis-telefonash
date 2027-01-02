@@ -11,6 +11,10 @@ class ProfilePage extends Page
             $this->session->setError('Hyr në llogari për të parë kërkesat e tua.');
             $this->redirect('hyrja.php');
         }
+
+        if ($this->session->isAdmin()) {
+            $this->redirect('admin/index.php');
+        }
     }
 
     protected function content(): void

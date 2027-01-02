@@ -23,6 +23,10 @@ class RepairPage extends FormPage
             $this->session->setError('Hyr në llogari për të kërkuar riparim.');
             $this->redirect('hyrja.php');
         }
+
+        if ($this->session->isAdmin()) {
+            $this->redirect('admin/kerkesa.php');
+        }
     }
 
     protected function submit(): void

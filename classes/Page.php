@@ -89,15 +89,17 @@ abstract class Page
             'sherbimet.php' => 'Shërbimet',
             'kontakti.php' => 'Kontakti',
             'rreth-nesh.php' => 'Rreth nesh',
-            'kerkesa.php' => 'Kërko riparim',
         ];
+
+        // Administratori i menaxhon kerkesat te paneli, nuk dergon te vetat.
+        if ($this->session->isAdmin()) {
+            return $links + ['admin/index.php' => 'Paneli', 'dalja.php' => 'Dalja'];
+        }
+
+        $links['kerkesa.php'] = 'Kërko riparim';
 
         if (!$this->session->isLoggedIn()) {
             return $links + ['hyrja.php' => 'Hyrja', 'regjistrimi.php' => 'Regjistrimi'];
-        }
-
-        if ($this->session->isAdmin()) {
-            $links['admin/index.php'] = 'Paneli';
         }
 
         return $links + ['profili.php' => 'Profili', 'dalja.php' => 'Dalja'];
