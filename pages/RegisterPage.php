@@ -37,6 +37,7 @@ class RegisterPage extends FormPage
                 return;
             }
 
+            error_log($exception->getMessage());
             $this->errors['form'] = 'Regjistrimi nuk është i disponueshëm për momentin.';
             return;
         }

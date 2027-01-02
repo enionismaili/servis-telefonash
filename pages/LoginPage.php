@@ -44,6 +44,7 @@ class LoginPage extends FormPage
             $this->session->login($user);
             $this->redirect($this->session->isAdmin() ? 'admin/index.php' : 'profili.php');
         } catch (RuntimeException $exception) {
+            error_log($exception->getMessage());
             $this->errors['form'] = 'Hyrja nuk është e disponueshme për momentin.';
         }
     }
