@@ -57,7 +57,7 @@ function showError(field, message) {
         error.id = `${field.id}-error`;
         error.className = 'field-error';
         error.setAttribute('role', 'alert');
-        (hint ?? field).after(error);
+        (hint ?? field.closest('.checkbox-label') ?? field).after(error);
     }
 
     error.textContent = message;
