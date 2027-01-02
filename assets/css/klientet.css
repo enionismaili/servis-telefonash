@@ -374,6 +374,23 @@
     margin-bottom: 0;
 }
 
+.repair-status {
+    color: #8a5a00;
+    font-weight: 600;
+}
+
+.repair-status[data-status="in_progress"] {
+    color: #1f5673;
+}
+
+.repair-status[data-status="completed"] {
+    color: #375d32;
+}
+
+.repair-status[data-status="cancelled"] {
+    color: #a12622;
+}
+
 .customer-page .account-form label,
 .service-search label {
     font-weight: 650;
